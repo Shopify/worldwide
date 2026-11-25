@@ -28,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## [Unreleased]
 
 - Calling `Config.configure_i18n` again no longer appends worldwide's locale files to `I18n.load_path` a second time. Before, the repeat call put them after an app's own translation files, so worldwide's translations overrode the app's again, and the load path grew with every call. Entries already in the load path keep their position. [#755](https://github.com/Shopify/worldwide/pull/755)
+- Add the Address Components artifact. `bundle exec rake address_components:export` generates `address-components.json` from this gem's region data, with a manifest and a copy of `schema/address-components.schema.json`. The artifact is a public, language-agnostic description of how an address is shaped in each country: its fields, with labels, requiredness (`required`, `optional`, or `configurable` where the merchant's configuration decides) and country-wide fixed values, and its `edit` and `show` layouts for the flat and, where present, structured shape. Nothing is committed; a test generates the artifact and validates it against the schema. See [Address Components](README.md#--address-components). [#709](https://github.com/Shopify/worldwide/pull/709)
 
 ---
 
