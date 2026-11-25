@@ -30,6 +30,7 @@ group :development, :test do
 end
 
 group :test do
+  gem "json_schemer" # validates the Address Components artifact against schema/ in test/rake/address_components
   gem "minitest", "~> 6.1"
   gem "minitest-mock"
   gem "minitest-reporters"

@@ -1,0 +1,164 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Address Components 1.0.0",
+  "description": "A country-level description of how an address is shaped, generated from the worldwide gem's region data. Consumers must ignore properties they do not recognize, at any level of the artifact. The schema allows them, so an artifact with a new optional key still validates against the schema of an earlier minor version.",
+  "type": "object",
+  "required": ["schemaVersion", "release", "locale", "countries"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "description": "Semantic version of the shape of the artifact: its keys, types and enums. This schema accepts every 1.x.y version, because a minor version only adds optional keys."
+    },
+    "release": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(\\.[0-9]+)?$",
+      "description": "Version of the content: a date, with .N for a second release the same day. Independent of schemaVersion and of the worldwide gem version."
+    },
+    "locale": { "const": "en" },
+    "countries": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/country" }
+    }
+  },
+  "definitions": {
+    "fieldKey": {
+      "type": "string",
+      "pattern": "^[a-z][a-zA-Z0-9]*$",
+      "description": "Identifies a stored value, not display text. Field keys are an open list of camelCase strings: consumers must accept a key they do not know and render it as a text input with its label and requirement, in the position that edit gives it."
+    },
+    "editLayout": {
+      "description": "Rows of fields for an input form. Each row is a list of field keys.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": { "$ref": "#/definitions/fieldKey" }
+      }
+    },
+    "showLayout": {
+      "description": "Rows for displaying an address, such as on a shipping label, a confirmation or an address book. Each row is a list of field keys and literal text elements. Apply these rules to each row: (1) Drop every field key whose value is missing, null or only whitespace. (2) Drop the row if no field key remains, even if it contains text elements. (3) Concatenate the remaining elements in order. Insert one space between two adjacent field keys. Preserve the whitespace in text elements. (4) Trim the row's leading and trailing whitespace. These rules do not yet drop a text element next to an empty field: Japan renders `Japan 〒` with no postal code, and Uruguay renders `11000 Montevideo,` with no province.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "oneOf": [
+            { "$ref": "#/definitions/fieldKey" },
+            { "$ref": "#/definitions/textElement" }
+          ]
+        },
+        "contains": { "$ref": "#/definitions/fieldKey" }
+      }
+    },
+    "textElement": {
+      "description": "Literal text in a show row, with its own surrounding whitespace.",
+      "type": "object",
+      "required": ["text"],
+      "properties": { "text": { "type": "string", "minLength": 1 } }
+    },
+    "field": {
+      "type": "object",
+      "required": ["key", "label", "kind", "requirement"],
+      "properties": {
+        "key": { "$ref": "#/definitions/fieldKey" },
+        "label": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["standard", "component"] },
+        "requirement": {
+          "enum": ["required", "optional", "configurable"],
+          "description": "`required` and `optional` are the country-level default. A merchant can make a field optional, required or hidden where configuration allows an override; the artifact does not describe a particular shop's resolved configuration. `configurable` means the merchant's configuration determines the requirement, not the country: the merchant determines whether the field is hidden, optional or required, and the artifact cannot determine that setting. A consumer must not treat `configurable` as `required` or `optional`."
+        },
+        "fixedValue": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The value of this field for every address in the country, which a consumer supplies without asking the buyer. A field with a fixed value can be absent from every layout. In English in this version. Not a browser autofill hint."
+        }
+      }
+    },
+    "country": {
+      "type": "object",
+      "required": [
+        "code",
+        "name",
+        "coverage",
+        "postalCode",
+        "fields",
+        "layouts"
+      ],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "name": { "type": "string", "minLength": 1 },
+        "coverage": {
+          "enum": ["structured", "flat"],
+          "description": "`structured`: the country has a layout with separate fields for some combination of street name, street number and district, and both `structured` layouts are present. `flat`: the country uses address lines, and both `structured` layouts are null. A structured shape does not mean that any shop or API exposes it."
+        },
+        "postalCode": {
+          "type": "object",
+          "required": ["used"],
+          "properties": { "used": { "type": "boolean" } }
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/field" }
+        },
+        "layouts": {
+          "type": "object",
+          "required": ["edit", "show"],
+          "properties": {
+            "edit": {
+              "description": "How a form collects an address.",
+              "type": "object",
+              "required": ["flat", "structured"],
+              "properties": {
+                "flat": { "$ref": "#/definitions/editLayout" },
+                "structured": { "anyOf": [{ "type": "null" }, { "$ref": "#/definitions/editLayout" }] }
+              }
+            },
+            "show": {
+              "description": "How an address is displayed. Not derivable from edit.",
+              "type": "object",
+              "required": ["flat", "structured"],
+              "properties": {
+                "flat": { "$ref": "#/definitions/showLayout" },
+                "structured": { "anyOf": [{ "type": "null" }, { "$ref": "#/definitions/showLayout" }] }
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["coverage"], "properties": { "coverage": { "const": "flat" } } },
+          "then": {
+            "properties": {
+              "layouts": {
+                "properties": {
+                  "edit": { "properties": { "structured": { "type": "null" } } },
+                  "show": { "properties": { "structured": { "type": "null" } } }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": { "required": ["coverage"], "properties": { "coverage": { "const": "structured" } } },
+          "then": {
+            "properties": {
+              "layouts": {
+                "properties": {
+                  "edit": { "properties": { "structured": { "$ref": "#/definitions/editLayout" } } },
+                  "show": { "properties": { "structured": { "$ref": "#/definitions/showLayout" } } }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
