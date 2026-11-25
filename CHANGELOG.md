@@ -27,6 +27,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- Add the Address Components artifact. `bundle exec rake address_components:export` generates `address-components.json` from this gem's region data, with a manifest and a copy of `schema/address-components.schema.json`. The artifact is a public, language-agnostic description of how an address is shaped in each country: its fields, with labels, requiredness (`required`, `optional`, or `configurable` where the merchant's configuration decides) and country-wide fixed values, and its `edit` and `show` layouts for the flat and, where present, structured shape. Nothing is committed; a test generates the artifact and validates it against the schema. See [Address Components](README.md#--address-components). [#709](https://github.com/Shopify/worldwide/pull/709)
+
+---
+
 ## [4.0.2] - 2026-12-21
 
 - Türkiye (TR): `Region#zone(name:)` now finds each of the 81 provinces by its Turkish spelling, its ASCII spelling and its Turkish capitals, such as `İzmir`, `Izmir` and `İZMİR`. [#766](https://github.com/Shopify/worldwide/pull/766)
