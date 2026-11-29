@@ -32,7 +32,7 @@ module Worldwide
         private
 
         def complete_names(key, expected_keys, locale)
-          names = Worldwide::Cldr.resolved_hash(key, locale: locale)
+          names = Worldwide::Cldr.send(:resolved_hash, key, locale: locale)
           missing = expected_keys.reject { |name_key| names.key?(name_key) && !names[name_key].nil? }
 
           unless missing.empty?

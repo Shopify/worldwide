@@ -90,8 +90,13 @@ module Worldwide
       Thread.current[:i18n_fallbacks] = original_thread_fallbacks
     end
 
+    test "#resolved_hash is private" do
+      refute_respond_to Worldwide::Cldr, :resolved_hash
+    end
+
     test "#resolved_hash follows a CLDR alias against the requested locale" do
-      assert_equal "Sunday", Worldwide::Cldr.resolved_hash(
+      assert_equal "Sunday", Worldwide::Cldr.send(
+        :resolved_hash,
         "calendars.gregorian.days.stand_alone.wide",
         locale: :en,
       ).fetch(:sun)
@@ -102,7 +107,7 @@ module Worldwide
 
       assert_equal({ 9 => "Sept" }, Worldwide::Cldr.t(key, locale: :"en-CA"))
 
-      resolved = Worldwide::Cldr.resolved_hash(key, locale: :"en-CA")
+      resolved = Worldwide::Cldr.send(:resolved_hash, key, locale: :"en-CA")
 
       assert_equal (1..12).to_a, resolved.keys.sort
       assert_equal "Jan", resolved.fetch(1)
@@ -110,14 +115,14 @@ module Worldwide
     end
 
     test "#resolved_hash returns an empty hash for a missing node" do
-      assert_empty Worldwide::Cldr.resolved_hash("calendars.gregorian.__missing__.wide", locale: :en)
+      assert_empty Worldwide::Cldr.send(:resolved_hash, "calendars.gregorian.__missing__.wide", locale: :en)
     end
 
     test "#resolved_hash does not mutate the source translations" do
       key = "calendars.gregorian.months"
       parent_data = Worldwide::Cldr.t(key, locale: :en, fallback: false, resolve: false).deep_dup
 
-      Worldwide::Cldr.resolved_hash(key, locale: :"en-CA")
+      Worldwide::Cldr.send(:resolved_hash, key, locale: :"en-CA")
 
       assert_equal parent_data, Worldwide::Cldr.t(key, locale: :en, fallback: false, resolve: false)
     end

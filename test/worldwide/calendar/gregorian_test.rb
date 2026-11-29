@@ -80,9 +80,20 @@ module Worldwide
         assert_equal expected, @calendar.weekday_names(locale: :"se-FI")
       end
 
+      test "calendar names reject explicitly unavailable locales" do
+        original_locales = I18n.available_locales
+        I18n.available_locales = [:en, :root]
+
+        assert_raises(I18n::InvalidLocale) { @calendar.weekday_names(locale: :fr) }
+        assert_raises(I18n::InvalidLocale) { @calendar.month_names(locale: :ja) }
+        assert_equal("January", @calendar.month_names(locale: :en).first)
+      ensure
+        I18n.available_locales = original_locales
+      end
+
       test "calendar names resolve stand-alone aliases" do
         assert_equal "Sunday", @calendar.weekday_names(locale: :en).fetch(:sun)
-        assert_equal "January", @calendar.month_names(locale: :en).first
+        assert_equal("January", @calendar.month_names(locale: :en).first)
       end
 
       test "calendar names raise when data is missing" do
