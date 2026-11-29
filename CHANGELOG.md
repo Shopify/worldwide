@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- `Names.full`, `Names.abbreviated`, `Address#concatenate_address1` and `concatenate_address2`, `split_address1` and `split_address2`, and `TimeZone.all` work outside Rails. Worldwide now requires the ActiveSupport core extensions it uses instead of relying on the app to load them. [#PRNUM](https://github.com/Shopify/worldwide/pull/PRNUM)
 - Sierra Leone (SL) uses the leone redenominated in 2022 (SLE) instead of the old leone (SLL), and SLE gets its ISO 4217 numeric code, 925. SLL stays defined. [#714](https://github.com/Shopify/worldwide/pull/714)
 - Curaçao (CW) and Sint Maarten (SX) use the Caribbean guilder (XCG), which replaced the Netherlands Antillean guilder (ANG) on 2025-03-31. ANG stays defined. ISO numeric code 532 moves from ANG to XCG, as in ISO 4217 List One: `Worldwide::Currencies.alpha_code_for(532)` returns `"XCG"` instead of `"ANG"`, `numeric_code_for("ANG")` returns `nil`, and `Worldwide.region(code: "CW").currency.numeric_code` stays 532. [#711](https://github.com/Shopify/worldwide/pull/711)
 - Kiribati (KI) uses the Australian dollar (AUD), its ISO 4217 currency, instead of `KID`, the Kiribati coins, which have no ISO 4217 code. `KID` stays defined. [#713](https://github.com/Shopify/worldwide/pull/713)
