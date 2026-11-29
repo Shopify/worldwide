@@ -27,6 +27,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- `Config.configure_i18n` keeps a configured locale that CLDR doesn't know, like `ht`, instead of dropping it from `available_locales`. Such a locale falls back to root data, so apps that configure it no longer get `I18n::InvalidLocale`. [#PRNUM](https://github.com/Shopify/worldwide/pull/PRNUM)
+
 ## [4.0.2] - 2026-12-21
 
 - Türkiye (TR): `Region#zone(name:)` now finds each of the 81 provinces by its Turkish spelling, its ASCII spelling and its Turkish capitals, such as `İzmir`, `Izmir` and `İZMİR`. [#766](https://github.com/Shopify/worldwide/pull/766)

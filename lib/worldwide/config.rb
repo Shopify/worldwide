@@ -88,7 +88,8 @@ module Worldwide
 
         # Add in locales that derive from the selected locale.
         # E.g., if "fr" is selected, then include "fr-CA", "fr-CH", "fr-FR", ...
-        locales = locales.flat_map { |locale| Worldwide::Cldr.fallbacks.descendants(locale) }
+        # Keep the selected locale too: one CLDR doesn't know (e.g. "ht") has no descendants.
+        locales = locales.flat_map { |locale| [locale.to_sym, *Worldwide::Cldr.fallbacks.descendants(locale)] }
 
         # Add in the locales needed for CLDR fallback chains
         locales = locales.flat_map { |locale| Worldwide::Cldr.fallbacks[locale.to_sym].map(&:to_s) }.uniq
