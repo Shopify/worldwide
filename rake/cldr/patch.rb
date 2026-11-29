@@ -327,6 +327,24 @@ module Worldwide
             [:itci, "Provinz Carbonia-Iglesias", "Provinz Sulcis Iglesiente"],
           ])
 
+          # Indonesia created four provinces in 2022 (ISO 3166-2:ID added ID-PD, ID-PE, ID-PS and ID-PT),
+          # but CLDR 41 has no names for them yet. Downstream consumers that build a CLDR-backed zone for
+          # every worldwide zone need a name for each code, so we add English and Indonesian names here.
+          # English follows CLDR's existing `idpb` ("West Papua"); Indonesian uses the names in the laws.
+          # TODO: remove these patches once CLDR ships names for these codes.
+          patch_subdivisions(:en, [
+            [:idpd, nil, "Southwest Papua"],
+            [:idpe, nil, "Highland Papua"],
+            [:idps, nil, "South Papua"],
+            [:idpt, nil, "Central Papua"],
+          ])
+          patch_subdivisions(:id, [
+            [:idpd, nil, "Papua Barat Daya"],
+            [:idpe, nil, "Papua Pegunungan"],
+            [:idps, nil, "Papua Selatan"],
+            [:idpt, nil, "Papua Tengah"],
+          ])
+
           # Subdivisions of Japan in English
           #
           # A customer has requested that we remove macrons from English names of Japanese subdivisions,
