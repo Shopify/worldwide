@@ -27,7 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
-- `Config.configure_i18n` keeps a configured locale that CLDR doesn't know, like `ht`, instead of dropping it from `available_locales`. Such a locale falls back to root data, so apps that configure it no longer get `I18n::InvalidLocale`. [#PRNUM](https://github.com/Shopify/worldwide/pull/PRNUM)
+- `Config.configure_i18n` keeps a configured locale that CLDR doesn't know, like `ht`, instead of dropping it from `available_locales`. Such a locale falls back to root data, so apps that configure it no longer get `I18n::InvalidLocale`. [#734](https://github.com/Shopify/worldwide/pull/734)
 
 ## [4.0.2] - 2026-12-21
 
