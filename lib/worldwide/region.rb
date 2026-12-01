@@ -374,7 +374,7 @@ module Worldwide
       return self if continent?
 
       # A territory's M49 grouping says where it lies; the country it belongs to may be on another continent.
-      geographic_parents, country_parents = parents.partition { |parent| !parent.country? }
+      country_parents, geographic_parents = parents.partition(&:country?)
       (geographic_parents + country_parents).each do |parent|
         candidate = parent.associated_continent
         return candidate unless candidate.nil?
