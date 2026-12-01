@@ -133,6 +133,52 @@ module Worldwide
       assert_equal expected, Worldwide.address(**malaysian_address).format
     end
 
+    test "format_address puts the Hungarian postal code on its own line after the street" do
+      hungarian_address = {
+        first_name: "József",
+        last_name: "Máté",
+        address1: "Virág tér 3. IV. 61",
+        city: "Budapest",
+        zip: "1037",
+        country_code: "HU",
+      }
+
+      expected = [
+        "József Máté",
+        "Budapest",
+        "Virág tér 3. IV. 61",
+        "1037",
+        "Hungary",
+      ]
+
+      assert_equal expected, Worldwide.address(**hungarian_address).format
+    end
+
+    test "format_address puts the Indian PIN code on its own line after the state" do
+      indian_address = {
+        first_name: "N",
+        last_name: "Gopalarathnam",
+        address1: "32/1, 2nd Main Road",
+        address2: "8th Block, Jayanagar",
+        city: "Bangalore",
+        zip: "560082",
+        province_code: "KA",
+        country_code: "IN",
+      }
+
+      expected = [
+        "N Gopalarathnam",
+        "32/1, 2nd Main Road",
+        "8th Block, Jayanagar",
+        "Bangalore",
+        "Karnataka",
+        "560082",
+        "India",
+      ]
+
+      assert_equal expected, Worldwide.address(**indian_address).format
+    end
+
     test "format_address supports formats with additional characters" do
       japan_address = {
         first_name: "賢",
@@ -487,6 +533,14 @@ module Worldwide
       address = { zip: "53300", province_code: "my14", country_code: "MY" }
       actual = Worldwide.address(**address).single_line
       expected = "53300, Kuala Lumpur, Malaysia"
+
+      assert_equal(expected, actual)
+    end
+
+    test "single_line puts the PIN code after the city and state for IN addresses" do
+      address = { city: "Bangalore", zip: "560082", province_code: "KA", country_code: "IN" }
+      actual = Worldwide.address(**address).single_line
+      expected = "Bangalore, Karnataka, 560082, India"
 
       assert_equal(expected, actual)
     end
