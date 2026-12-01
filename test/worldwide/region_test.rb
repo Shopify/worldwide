@@ -571,6 +571,15 @@ module Worldwide
         ["003", "North America"],
         # Puerto Rico is a territory of the US, which is in North America too
         ["US-PR", "North America"],
+        ["US-VI", "North America"],
+        # These US territories and freely associated states lie in Oceania (M49 057 Micronesia and 061 Polynesia)
+        ["US-AS", "Oceania"],
+        ["US-FM", "Oceania"],
+        ["US-GU", "Oceania"],
+        ["US-MH", "Oceania"],
+        ["US-MP", "Oceania"],
+        ["US-PW", "Oceania"],
+        ["UM", "Oceania"],
         # Bermuda is a territory of the UK, which is in Europe, but it lies in North America
         ["GB-BM", "North America"],
         # French Polynesia is a territory of France, which is in Europe, but it lies in Oceania
