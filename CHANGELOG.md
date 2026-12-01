@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- **Breaking:** Make phonelib an optional dependency, loaded when a `Worldwide::Phone` is created. Applications using phone parsing or address normalization/validation must add `gem "phonelib", "~> 0.8"` to their Gemfile. Other features, including address formatting, no longer require phonelib. [#675](https://github.com/Shopify/worldwide/pull/675)
 - Jersey (JE) uses the pound sterling (GBP), its ISO 4217 currency, instead of the Jersey pound (JEP), as Guernsey (GG) and the Isle of Man (IM) already do. JEP stays defined. [#717](https://github.com/Shopify/worldwide/pull/717)
 - `Zip.outcode` no longer raises `NoMethodError` for an incomplete GG, IM or JE postcode with a two-digit district, such as `GY10` or `IM86`. It checks the district against the GB list of outcodes, which covers these postcodes. [#706](https://github.com/Shopify/worldwide/pull/706)
 - `Zip.normalize` returns the postal code unchanged for a region that has no ISO code, such as the world (`001`) or Latin America (`419`), instead of raising `NoMethodError`. [#707](https://github.com/Shopify/worldwide/pull/707)
