@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- `Zip.normalize` returns the postal code unchanged for a region that has no ISO code, such as the world (`001`) or Latin America (`419`), instead of raising `NoMethodError`. [#707](https://github.com/Shopify/worldwide/pull/707)
 - Add the four Indonesian provinces created in 2022: Papua Barat Daya (`ID-PD`), Papua Pegunungan (`ID-PE`), Papua Selatan (`ID-PS`) and Papua Tengah (`ID-PT`). [#731](https://github.com/Shopify/worldwide/pull/731)
 
 ---
