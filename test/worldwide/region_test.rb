@@ -11,6 +11,13 @@ module Worldwide
       assert_equal("XOF", Worldwide.currency(code: "XOF").currency_code)
     end
 
+    test "#currency for Curaçao and Sint Maarten is XCG, while ANG stays recognized" do
+      assert_equal("XCG", Worldwide.region(code: "CW").currency.currency_code)
+      assert_equal("XCG", Worldwide.region(code: "SX").currency.currency_code)
+      assert_equal(532, Worldwide.region(code: "CW").currency.numeric_code)
+      assert_equal("ANG", Worldwide.currency(code: "ANG").currency_code)
+    end
+
     test "#currency for Kiribati is the Australian dollar, as for Nauru and Tuvalu" do
       ["KI", "NR", "TV"].each do |code|
         currency = Worldwide.region(code: code).currency

@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- Curaçao (CW) and Sint Maarten (SX) use the Caribbean guilder (XCG), which replaced the Netherlands Antillean guilder (ANG) on 2025-03-31. ANG stays defined. ISO numeric code 532 moves from ANG to XCG, as in ISO 4217 List One: `Worldwide::Currencies.alpha_code_for(532)` returns `"XCG"` instead of `"ANG"`, `numeric_code_for("ANG")` returns `nil`, and `Worldwide.region(code: "CW").currency.numeric_code` stays 532. [#711](https://github.com/Shopify/worldwide/pull/711)
 - Kiribati (KI) uses the Australian dollar (AUD), its ISO 4217 currency, instead of `KID`, the Kiribati coins, which have no ISO 4217 code. `KID` stays defined. [#713](https://github.com/Shopify/worldwide/pull/713)
 - **Breaking:** Make phonelib an optional dependency, loaded when a `Worldwide::Phone` is created. Applications using phone parsing or address normalization/validation must add `gem "phonelib", "~> 0.8"` to their Gemfile. Other features, including address formatting, no longer require phonelib. [#675](https://github.com/Shopify/worldwide/pull/675)
 - Jersey (JE) uses the pound sterling (GBP), its ISO 4217 currency, instead of the Jersey pound (JEP), as Guernsey (GG) and the Isle of Man (IM) already do. JEP stays defined. [#717](https://github.com/Shopify/worldwide/pull/717)
