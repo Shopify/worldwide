@@ -71,9 +71,10 @@ module Worldwide
       # Resolve a structural CLDR node by merging each locale's contribution.
       # Leaf lookups should continue to use `t`, where the first fallback match is correct.
       def resolved_hash(key, locale: I18n.locale)
+        locale ||= I18n.locale
         with_cldr do
           I18n.enforce_available_locales!(locale)
-          merge_ancestors(key.to_s, (locale || I18n.locale).to_sym, Set.new)
+          merge_ancestors(key.to_s, locale.to_sym, Set.new)
         end
       end
 

@@ -91,6 +91,11 @@ module Worldwide
         I18n.available_locales = original_locales
       end
 
+      test "calendar names use the current locale when locale is nil" do
+        assert_equal @calendar.weekday_names(locale: I18n.locale), @calendar.weekday_names(locale: nil)
+        assert_equal @calendar.month_names(locale: I18n.locale), @calendar.month_names(locale: nil)
+      end
+
       test "calendar names resolve stand-alone aliases" do
         assert_equal "Sunday", @calendar.weekday_names(locale: :en).fetch(:sun)
         assert_equal("January", @calendar.month_names(locale: :en).first)

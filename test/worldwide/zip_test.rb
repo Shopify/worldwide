@@ -942,6 +942,12 @@ module Worldwide
       end
     end
 
+    test "normalize returns the input for a region that has no ISO code, such as a continent" do
+      ["001", "419"].each do |region_code|
+        assert_equal " 12345 ", Zip.normalize(country_code: region_code, zip: " 12345 ")
+      end
+    end
+
     test "outcode returns the first portion of a postcode for Canada, Ireland, and UK-style postcode countries" do
       [
         [:CA, "K1A 0A9", "K1A"],
@@ -996,6 +1002,19 @@ module Worldwide
       [:GB, :GG, :IM, :JE].each do |country_code|
         assert_equal "E1", Zip.outcode(country_code: country_code, zip: "E1 6AN 1AA")
         assert_equal "GL7", Zip.outcode(country_code: country_code, zip: "GL7 1AA 1AA")
+      end
+    end
+
+    test "outcode guesses the district of an incomplete GG, IM or JE postcode from the GB list of outcodes" do
+      [
+        [:GG, "GY10", "GY10"],
+        [:GG, "GY101", "GY10"],
+        [:GG, "GY11 1AA", "GY1"],
+        [:IM, "IM86", "IM86"],
+        [:IM, "IM861", "IM86"],
+        [:JE, "JE23", "JE2"],
+      ].each do |country_code, postcode, expected|
+        assert_equal expected, Zip.outcode(country_code: country_code, zip: postcode), "Outcode for #{postcode.inspect} in #{country_code}"
       end
     end
 
