@@ -51,6 +51,8 @@ module Worldwide
     # @return [Region] which is a "country" if we have a suggestion, or `nil` if we do not.
     def find_country(country_code: nil, zip:, min_confidence: 0)
       return unless Util.present?(zip)
+
+      zip = zip.gsub(/\A[\r\n]+|[\r\n]+\z/, "") if zip.is_a?(String)
       return if zip.match?(/[\r\n]/)
 
       country = Worldwide.region(code: country_code) unless Util.blank?(country_code)
@@ -86,12 +88,15 @@ module Worldwide
     # @return [String] The postal code with spaces inserted/removed and other formatting fixes applied.
     def normalize(country_code:, zip:, allow_autofill: true, strip_extraneous_characters: false)
       input = zip # preserve the original zip, in case we need to fall back to it
-      return input if input.is_a?(String) && input.match?(/[\r\n]/)
+      if zip.is_a?(String)
+        zip = zip.gsub(/\A[\r\n]+|[\r\n]+\z/, "")
+        return input if zip.match?(/[\r\n]/)
+      end
 
       return input if Util.blank?(country_code)
 
       country = Worldwide.region(code: country_code)
-      return zip if country.nil? || NORMALIZATION_DISABLED_COUNTRIES.include?(country.iso_code)
+      return zip if country.nil? || country.iso_code.nil? || NORMALIZATION_DISABLED_COUNTRIES.include?(country.iso_code)
 
       if allow_autofill
         autofill = country.autofill_zip
@@ -158,11 +163,10 @@ module Worldwide
     # Returns the "routing key" (first portion) of a postal code for Ireland.
     # Otherwise, returns the full zip.
     def outcode(country_code:, zip:)
-      return zip if zip.match?(/[\r\n]/)
-
       @split_code_countries ||= Set.new(GB_STYLE_ZIP_COUNTRIES).add("CA").add("IE")
 
       return zip unless @split_code_countries.include?(country_code.to_s.upcase)
+      return zip if zip.nil? || zip.match?(/[\r\n]/)
 
       normalized_input = normalize(country_code: country_code, zip: zip).upcase
       normalized_country_code = country_code.to_s.upcase
@@ -257,7 +261,11 @@ module Worldwide
         end
       end
 
-      if /[0-9]/.match?(second) && !Worldwide::ExtantOutcodes.for_country(code: country_code).include?(candidate)
+      # GG, IM and JE postcodes are part of the UK system, so the GB list covers their outcodes too.
+      extant = Worldwide::ExtantOutcodes.for_country(code: country_code) ||
+        Worldwide::ExtantOutcodes.for_country(code: "GB")
+
+      if /[0-9]/.match?(second) && !extant.include?(candidate)
         # We've guessed a two-digit district that does not actually exist, so we'll assume a single-digit district.
         # For example, "GL71" can't be an outcode, so we'll assume the user meant outcode "GL7".
         "#{area}#{first}"

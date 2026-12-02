@@ -379,6 +379,11 @@ module Worldwide
       refute region("US-CA").valid_zone_zip?(zip)
     end
 
+    test "zip validation without prefixes and partial zone lookup reject multiline postcodes" do
+      refute region("DE").valid_zip?("10115\nfoo")
+      assert_same Worldwide.unknown_region, region("GB").zone(zip: "SW1\nfoo")
+    end
+
     test "#zone finds a province by a partial zip if the country hides provinces" do
       assert_equal "England", region("GB").zone(zip: "SW1").legacy_name
       assert_equal "England", region("GB").zone(zip: "CH4").legacy_name

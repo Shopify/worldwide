@@ -11,6 +11,41 @@ module Worldwide
       assert_equal("XOF", Worldwide.currency(code: "XOF").currency_code)
     end
 
+    test "#currency for Sierra Leone is the redenominated leone SLE, while SLL stays recognized" do
+      assert_equal("SLE", Worldwide.region(code: "SL").currency.currency_code)
+      assert_equal(925, Worldwide.currency(code: "SLE").numeric_code)
+      assert_equal(694, Worldwide.currency(code: "SLL").numeric_code)
+      assert_equal("SLE", Currencies.alpha_code_for(925))
+    end
+
+    test "#currency for Curaçao and Sint Maarten is XCG, while ANG stays recognized" do
+      assert_equal("XCG", Worldwide.region(code: "CW").currency.currency_code)
+      assert_equal("XCG", Worldwide.region(code: "SX").currency.currency_code)
+      assert_equal(532, Worldwide.region(code: "CW").currency.numeric_code)
+      assert_equal("ANG", Worldwide.currency(code: "ANG").currency_code)
+    end
+
+    test "#currency for Kiribati is the Australian dollar, as for Nauru and Tuvalu" do
+      ["KI", "NR", "TV"].each do |code|
+        currency = Worldwide.region(code: code).currency
+
+        assert_equal("AUD", currency.currency_code)
+        assert_equal(36, Currencies.numeric_code_for(currency.currency_code))
+      end
+    end
+
+    test "#currency for Jersey is the pound sterling GBP, as for Guernsey and the Isle of Man" do
+      ["JE", "GG", "IM"].each do |code|
+        assert_equal("GBP", Worldwide.region(code: code).currency.currency_code, code)
+        assert_equal(826, Worldwide.region(code: code).currency.numeric_code, code)
+      end
+    end
+
+    test "#currency for São Tomé and Príncipe is the redenominated dobra STN, while STD stays recognized" do
+      assert_equal("STN", Worldwide.region(code: "ST").currency.currency_code)
+      assert_equal("STD", Worldwide.currency(code: "STD").currency_code)
+    end
+
     test "#initialize with only iso_code" do
       region = Region.new(iso_code: "ZZ")
 

@@ -237,6 +237,10 @@ module Worldwide
       assert_nil Zip.find_country(country_code: "GB", zip: "GY1 1AA\nfoo")
     end
 
+    test "find_country strips line breaks from the ends of a postal code" do
+      assert_equal :US, Zip.find_country(country_code: "US", zip: "90210\n")&.iso_code&.to_sym
+    end
+
     test "find_country only returns suggestions that are above or equal to the confidence thershold" do
       [
         [:GE, "31313", 70, :US],
@@ -264,18 +268,25 @@ module Worldwide
       end
     end
 
-    test "normalize leaves multiline postal codes unchanged" do
+    test "normalize rejects internal line breaks and strips line breaks from the ends" do
       ["\n", "\r", "\r\n"].each do |line_break|
         zip = "SE22 8DL#{line_break}foo"
 
         assert_equal zip, Zip.normalize(country_code: "GB", zip: zip)
       end
+
+      assert_equal "90210", Zip.normalize(country_code: "US", zip: "90210\n")
+      assert_equal "SE22 8DL", Zip.normalize(country_code: "GB", zip: "SE22 8DL\r\n")
     end
 
     test "outcode leaves multiline postal codes unchanged" do
       zip = "SE22 8DL\nfoo"
 
       assert_equal zip, Zip.outcode(country_code: "GB", zip: zip)
+    end
+
+    test "outcode returns nil for nil postcodes in countries without split postcodes" do
+      assert_nil Zip.outcode(country_code: "US", zip: nil)
     end
 
     test "normalize adjusts BD postal codes as expected" do
@@ -960,6 +971,12 @@ module Worldwide
       end
     end
 
+    test "normalize returns the input for a region that has no ISO code, such as a continent" do
+      ["001", "419"].each do |region_code|
+        assert_equal " 12345 ", Zip.normalize(country_code: region_code, zip: " 12345 ")
+      end
+    end
+
     test "outcode returns the first portion of a postcode for Canada, Ireland, and UK-style postcode countries" do
       [
         [:CA, "K1A 0A9", "K1A"],
@@ -1014,6 +1031,19 @@ module Worldwide
       [:GB, :GG, :IM, :JE].each do |country_code|
         assert_equal "E1", Zip.outcode(country_code: country_code, zip: "E1 6AN 1AA")
         assert_equal "GL7", Zip.outcode(country_code: country_code, zip: "GL7 1AA 1AA")
+      end
+    end
+
+    test "outcode guesses the district of an incomplete GG, IM or JE postcode from the GB list of outcodes" do
+      [
+        [:GG, "GY10", "GY10"],
+        [:GG, "GY101", "GY10"],
+        [:GG, "GY11 1AA", "GY1"],
+        [:IM, "IM86", "IM86"],
+        [:IM, "IM861", "IM86"],
+        [:JE, "JE23", "JE2"],
+      ].each do |country_code, postcode, expected|
+        assert_equal expected, Zip.outcode(country_code: country_code, zip: postcode), "Outcode for #{postcode.inspect} in #{country_code}"
       end
     end
 
