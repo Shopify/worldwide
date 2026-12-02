@@ -2,7 +2,7 @@
 
 module Worldwide
   class TimeZone
-    # Rails' curated list omits these Canadian zones before Rails 8.2.
+    # Rails before 8.2 omits these Canadian zones; Rails 8.2 adds all except America/Whitehorse.
     # Explicit offsets keep the returned list stable when TZInfo's 2026 base offsets change.
     ADDITIONAL_ZONE_OFFSETS = {
       "America/Edmonton" => -6 * 3600,
