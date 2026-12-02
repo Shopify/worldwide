@@ -27,12 +27,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+---
+
+## [4.0.0] - 2026-12-01
+
+- **Breaking:** Make phonelib an optional dependency, loaded when a `Worldwide::Phone` is created. Applications using phone parsing or address normalization/validation must add `gem "phonelib", "~> 0.8"` to their Gemfile. Other features, including address formatting, no longer require phonelib. [#675](https://github.com/Shopify/worldwide/pull/675)
 - Add Inuvik (`America/Inuvik`) to `Worldwide::TimeZone.all` as "(GMT-06:00) Northwest Territories (Inuvik)". Rails 8.2 adds it as "Northwest Territories"; listing it on every Rails version keeps the list the same across versions. `to_rails` still maps it to `America/Regina`. [#697](https://github.com/Shopify/worldwide/pull/697)
 - Sierra Leone (SL) uses the leone redenominated in 2022 (SLE) instead of the old leone (SLL), and SLE gets its ISO 4217 numeric code, 925. SLL stays defined. [#714](https://github.com/Shopify/worldwide/pull/714)
 - Curaçao (CW) and Sint Maarten (SX) use the Caribbean guilder (XCG), which replaced the Netherlands Antillean guilder (ANG) on 2025-03-31. ANG stays defined. ISO numeric code 532 moves from ANG to XCG, as in ISO 4217 List One: `Worldwide::Currencies.alpha_code_for(532)` returns `"XCG"` instead of `"ANG"`, `numeric_code_for("ANG")` returns `nil`, and `Worldwide.region(code: "CW").currency.numeric_code` stays 532. [#711](https://github.com/Shopify/worldwide/pull/711)
 - Kiribati (KI) uses the Australian dollar (AUD), its ISO 4217 currency, instead of `KID`, the Kiribati coins, which have no ISO 4217 code. `KID` stays defined. [#713](https://github.com/Shopify/worldwide/pull/713)
-- **Breaking:** Make phonelib an optional dependency, loaded when a `Worldwide::Phone` is created. Applications using phone parsing or address normalization/validation must add `gem "phonelib", "~> 0.8"` to their Gemfile. Other features, including address formatting, no longer require phonelib. [#675](https://github.com/Shopify/worldwide/pull/675)
 - Jersey (JE) uses the pound sterling (GBP), its ISO 4217 currency, instead of the Jersey pound (JEP), as Guernsey (GG) and the Isle of Man (IM) already do. JEP stays defined. [#717](https://github.com/Shopify/worldwide/pull/717)
+- São Tomé and Príncipe (ST) uses the dobra redenominated on 2018-01-01 (STN) instead of the old dobra (STD). STD stays defined. [#712](https://github.com/Shopify/worldwide/pull/712)
 - `Zip.outcode` no longer raises `NoMethodError` for an incomplete GG, IM or JE postcode with a two-digit district, such as `GY10` or `IM86`. It checks the district against the GB list of outcodes, which covers these postcodes. [#706](https://github.com/Shopify/worldwide/pull/706)
 - `Zip.normalize` returns the postal code unchanged for a region that has no ISO code, such as the world (`001`) or Latin America (`419`), instead of raising `NoMethodError`. [#707](https://github.com/Shopify/worldwide/pull/707)
 - Fix Spanish names of Costa Rica's provinces. CLDR gave four of the seven provinces a "Provincia de" prefix and the other three none. All seven now use the plain name, e.g. `Alajuela` instead of `Provincia de Alajuela`. [#743](https://github.com/Shopify/worldwide/pull/743)
@@ -43,7 +48,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Correct the time zones for Nunavut postal codes in Kitikmeot, Kivalliq, Resolute and Arctic Bay. [#685](https://github.com/Shopify/worldwide/pull/685)
 - `Zip.normalize` keeps the hyphen of Moldova (MD) postal codes. `MD-2025`, `MD2025`, `MD 2025`, `md-2025`, `2025MD` and `2025-MD` all become `MD-2025`; before, every form except `2025MD` became `MD2025`. A bare `2025` stays `2025`. [#694](https://github.com/Shopify/worldwide/pull/694)
-- São Tomé and Príncipe (ST) uses the dobra redenominated on 2018-01-01 (STN) instead of the old dobra (STD). STD stays defined. [#712](https://github.com/Shopify/worldwide/pull/712)
 - Switzerland's and Liechtenstein's `tax_rate` is 0.081, their standard VAT rate since 2024-01-01; both were 0.077. [#723](https://github.com/Shopify/worldwide/pull/723)
 - Estonia's `tax_rate` is 0.24 (standard VAT rate since 2025-07-01) and Slovakia's 0.23 (since 2025-01-01); both were 0.2. [#710](https://github.com/Shopify/worldwide/pull/710)
 - Strings, arrays and hashes that regions read from `data/regions/*.yml` and `data/country_codes.yml` are now frozen, and equal strings are shared between regions. This also applies to what `Zip.normalize` returns for single-postcode countries and to the codes `Address#normalize` sets. `dup` a value before modifying it in place. [#716](https://github.com/Shopify/worldwide/pull/716)
