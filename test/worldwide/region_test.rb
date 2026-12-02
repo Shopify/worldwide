@@ -11,6 +11,13 @@ module Worldwide
       assert_equal("XOF", Worldwide.currency(code: "XOF").currency_code)
     end
 
+    test "#currency for Sierra Leone is the redenominated leone SLE, while SLL stays recognized" do
+      assert_equal("SLE", Worldwide.region(code: "SL").currency.currency_code)
+      assert_equal(925, Worldwide.currency(code: "SLE").numeric_code)
+      assert_equal(694, Worldwide.currency(code: "SLL").numeric_code)
+      assert_equal("SLE", Currencies.alpha_code_for(925))
+    end
+
     test "#currency for Curaçao and Sint Maarten is XCG, while ANG stays recognized" do
       assert_equal("XCG", Worldwide.region(code: "CW").currency.currency_code)
       assert_equal("XCG", Worldwide.region(code: "SX").currency.currency_code)
