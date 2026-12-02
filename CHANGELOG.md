@@ -29,7 +29,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
-## [4.0.0] - 2026-12-01
+## [4.0.0] - 2026-12-03
 
 - **Breaking:** Make phonelib an optional dependency, loaded when a `Worldwide::Phone` is created. Applications using phone parsing or address normalization/validation must add `gem "phonelib", "~> 0.8"` to their Gemfile. Other features, including address formatting, no longer require phonelib. [#675](https://github.com/Shopify/worldwide/pull/675)
 - Add Inuvik (`America/Inuvik`) to `Worldwide::TimeZone.all` as "(GMT-06:00) Northwest Territories (Inuvik)". Rails 8.2 adds it as "Northwest Territories"; listing it on every Rails version keeps the list the same across versions. `to_rails` still maps it to `America/Regina`. [#697](https://github.com/Shopify/worldwide/pull/697)
