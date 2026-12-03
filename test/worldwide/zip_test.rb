@@ -280,9 +280,23 @@ module Worldwide
     end
 
     test "outcode leaves multiline postal codes unchanged" do
-      zip = "SE22 8DL\nfoo"
+      [
+        ["GB", "SE22 8DL\nfoo"],
+        ["CA", "K1A 0B1\nfoo"],
+        ["IE", "D02 X285\nfoo"],
+      ].each do |country_code, zip|
+        assert_equal zip, Zip.outcode(country_code: country_code, zip: zip)
+      end
+    end
 
-      assert_equal zip, Zip.outcode(country_code: "GB", zip: zip)
+    test "outcode normalizes trailing line breaks before splitting valid postal codes" do
+      [
+        ["GB", "SE22 8DL", "SE22"],
+        ["CA", "K1A 0B1", "K1A"],
+        ["IE", "D02 X285", "D02"],
+      ].each do |country_code, zip, expected|
+        assert_equal expected, Zip.outcode(country_code: country_code, zip: "#{zip}\r\n")
+      end
     end
 
     test "outcode returns nil for nil postcodes in countries without split postcodes" do

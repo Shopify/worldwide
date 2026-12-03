@@ -166,9 +166,11 @@ module Worldwide
       @split_code_countries ||= Set.new(GB_STYLE_ZIP_COUNTRIES).add("CA").add("IE")
 
       return zip unless @split_code_countries.include?(country_code.to_s.upcase)
-      return zip if zip.nil? || zip.match?(/[\r\n]/)
+      return zip if zip.nil?
 
       normalized_input = normalize(country_code: country_code, zip: zip).upcase
+      return zip if normalized_input.match?(/[\r\n]/)
+
       normalized_country_code = country_code.to_s.upcase
 
       if Worldwide.region(code: country_code).valid_zip?(normalized_input)
