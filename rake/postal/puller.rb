@@ -20,7 +20,7 @@ module Postal
           file.each do |entry|
             path = target + "/" + entry.name
             FileUtils.mkdir_p(File.dirname(path))
-            file.extract(entry, path)
+            file.extract(entry, destination_directory: target)
           end
         end
       end
