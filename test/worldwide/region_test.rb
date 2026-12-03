@@ -392,6 +392,14 @@ module Worldwide
       assert_equal "Santiago Metropolitan", region.full_name(locale: :en)
     end
 
+    test "#full_name gives plain Spanish names for the provinces of Costa Rica" do
+      costa_rica = Worldwide.region(code: "CR")
+      expected = ["Alajuela", "Cartago", "Guanacaste", "Heredia", "Limón", "Puntarenas", "San José"]
+
+      assert_equal expected, costa_rica.zones.map { |zone| zone.full_name(locale: :es) }
+      assert_equal expected, costa_rica.zones.map { |zone| zone.full_name(locale: :"es-CR") }
+    end
+
     test "#full_name gives plain Catalan names for the provinces of Spain" do
       spain = Worldwide.region(code: "ES")
 

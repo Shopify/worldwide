@@ -169,6 +169,17 @@ module Worldwide
             [:clvs, "Región de Valparaíso", "Valparaíso"],
           ])
 
+          # Provinces of Costa Rica in Spanish
+          # CLDR gives four of the seven provinces a "Provincia de" prefix and the other three none.
+          # Use the plain names, as we do for the provinces of Panama.
+          patch_subdivisions(:es, [
+            [:cra, "Provincia de Alajuela", "Alajuela"],
+            [:crc, "Provincia de Cartago", "Cartago"],
+            [:crg, "Provincia de Guanacaste", "Guanacaste"],
+            # :crh, :crl, and :crp are already correct in CLDR
+            [:crsj, "Provincia de San José", "San José"],
+          ])
+
           # Provinces of Italy in Italian
           # Reported upstream: https://unicode-org.atlassian.net/browse/CLDR-14092
           patch_subdivisions(:it, [
