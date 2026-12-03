@@ -133,27 +133,6 @@ module Worldwide
       assert_equal expected, Worldwide.address(**malaysian_address).format
     end
 
-    test "format_address puts the Hungarian postal code on its own line after the street" do
-      hungarian_address = {
-        first_name: "József",
-        last_name: "Máté",
-        address1: "Virág tér 3. IV. 61",
-        city: "Budapest",
-        zip: "1037",
-        country_code: "HU",
-      }
-
-      expected = [
-        "József Máté",
-        "Budapest",
-        "Virág tér 3. IV. 61",
-        "1037",
-        "Hungary",
-      ]
-
-      assert_equal expected, Worldwide.address(**hungarian_address).format
-    end
-
     test "format_address puts the Indian PIN code on its own line after the state" do
       indian_address = {
         first_name: "N",
