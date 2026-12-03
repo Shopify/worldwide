@@ -233,6 +233,14 @@ module Worldwide
       end
     end
 
+    test "find_country does not suggest a country for a multiline postal code" do
+      assert_nil Zip.find_country(country_code: "GB", zip: "GY1 1AA\nfoo")
+    end
+
+    test "find_country strips line breaks from the ends of a postal code" do
+      assert_equal :US, Zip.find_country(country_code: "US", zip: "90210\n")&.iso_code&.to_sym
+    end
+
     test "find_country only returns suggestions that are above or equal to the confidence thershold" do
       [
         [:GE, "31313", 70, :US],
@@ -258,6 +266,41 @@ module Worldwide
           Zip.find_country(country_code: alleged_country_code, zip: zip, min_confidence: min_confidence)&.code&.to_sym,
         )
       end
+    end
+
+    test "normalize rejects internal line breaks and strips line breaks from the ends" do
+      ["\n", "\r", "\r\n"].each do |line_break|
+        zip = "SE22 8DL#{line_break}foo"
+
+        assert_equal zip, Zip.normalize(country_code: "GB", zip: zip)
+      end
+
+      assert_equal "90210", Zip.normalize(country_code: "US", zip: "90210\n")
+      assert_equal "SE22 8DL", Zip.normalize(country_code: "GB", zip: "SE22 8DL\r\n")
+    end
+
+    test "outcode leaves multiline postal codes unchanged" do
+      [
+        ["GB", "SE22 8DL\nfoo"],
+        ["CA", "K1A 0B1\nfoo"],
+        ["IE", "D02 X285\nfoo"],
+      ].each do |country_code, zip|
+        assert_equal zip, Zip.outcode(country_code: country_code, zip: zip)
+      end
+    end
+
+    test "outcode normalizes trailing line breaks before splitting valid postal codes" do
+      [
+        ["GB", "SE22 8DL", "SE22"],
+        ["CA", "K1A 0B1", "K1A"],
+        ["IE", "D02 X285", "D02"],
+      ].each do |country_code, zip, expected|
+        assert_equal expected, Zip.outcode(country_code: country_code, zip: "#{zip}\r\n")
+      end
+    end
+
+    test "outcode returns nil for nil postcodes in countries without split postcodes" do
+      assert_nil Zip.outcode(country_code: "US", zip: nil)
     end
 
     test "normalize adjusts BD postal codes as expected" do
