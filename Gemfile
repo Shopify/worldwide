@@ -33,5 +33,5 @@ group :test do
   gem "minitest", "~> 5.27"
   gem "minitest-reporters"
   gem "mocha"
-  gem "phonelib", "~> 0.8"
+  gem "phonelib", "~> 0.11"
 end
