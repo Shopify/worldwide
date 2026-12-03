@@ -27,6 +27,51 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- Sierra Leone (SL) uses the leone redenominated in 2022 (SLE) instead of the old leone (SLL), and SLE gets its ISO 4217 numeric code, 925. SLL stays defined. [#714](https://github.com/Shopify/worldwide/pull/714)
+- Curaçao (CW) and Sint Maarten (SX) use the Caribbean guilder (XCG), which replaced the Netherlands Antillean guilder (ANG) on 2025-03-31. ANG stays defined. ISO numeric code 532 moves from ANG to XCG, as in ISO 4217 List One: `Worldwide::Currencies.alpha_code_for(532)` returns `"XCG"` instead of `"ANG"`, `numeric_code_for("ANG")` returns `nil`, and `Worldwide.region(code: "CW").currency.numeric_code` stays 532. [#711](https://github.com/Shopify/worldwide/pull/711)
+- Kiribati (KI) uses the Australian dollar (AUD), its ISO 4217 currency, instead of `KID`, the Kiribati coins, which have no ISO 4217 code. `KID` stays defined. [#713](https://github.com/Shopify/worldwide/pull/713)
+- **Breaking:** Make phonelib an optional dependency, loaded when a `Worldwide::Phone` is created. Applications using phone parsing or address normalization/validation must add `gem "phonelib", "~> 0.8"` to their Gemfile. Other features, including address formatting, no longer require phonelib. [#675](https://github.com/Shopify/worldwide/pull/675)
+- Jersey (JE) uses the pound sterling (GBP), its ISO 4217 currency, instead of the Jersey pound (JEP), as Guernsey (GG) and the Isle of Man (IM) already do. JEP stays defined. [#717](https://github.com/Shopify/worldwide/pull/717)
+- `Zip.outcode` no longer raises `NoMethodError` for an incomplete GG, IM or JE postcode with a two-digit district, such as `GY10` or `IM86`. It checks the district against the GB list of outcodes, which covers these postcodes. [#706](https://github.com/Shopify/worldwide/pull/706)
+- `Zip.normalize` returns the postal code unchanged for a region that has no ISO code, such as the world (`001`) or Latin America (`419`), instead of raising `NoMethodError`. [#707](https://github.com/Shopify/worldwide/pull/707)
+
+---
+
+## [3.1.0] - 2026-11-27
+
+- Correct the time zones for Nunavut postal codes in Kitikmeot, Kivalliq, Resolute and Arctic Bay. [#685](https://github.com/Shopify/worldwide/pull/685)
+- `Zip.normalize` keeps the hyphen of Moldova (MD) postal codes. `MD-2025`, `MD2025`, `MD 2025`, `md-2025`, `2025MD` and `2025-MD` all become `MD-2025`; before, every form except `2025MD` became `MD2025`. A bare `2025` stays `2025`. [#694](https://github.com/Shopify/worldwide/pull/694)
+- São Tomé and Príncipe (ST) uses the dobra redenominated on 2018-01-01 (STN) instead of the old dobra (STD). STD stays defined. [#712](https://github.com/Shopify/worldwide/pull/712)
+- Switzerland's and Liechtenstein's `tax_rate` is 0.081, their standard VAT rate since 2024-01-01; both were 0.077. [#723](https://github.com/Shopify/worldwide/pull/723)
+- Estonia's `tax_rate` is 0.24 (standard VAT rate since 2025-07-01) and Slovakia's 0.23 (since 2025-01-01); both were 0.2. [#710](https://github.com/Shopify/worldwide/pull/710)
+- Strings, arrays and hashes that regions read from `data/regions/*.yml` and `data/country_codes.yml` are now frozen, and equal strings are shared between regions. This also applies to what `Zip.normalize` returns for single-postcode countries and to the codes `Address#normalize` sets. `dup` a value before modifying it in place. [#716](https://github.com/Shopify/worldwide/pull/716)
+- Loading the regions takes about 35% less time and allocates about 330,000 fewer objects. [#715](https://github.com/Shopify/worldwide/pull/715)
+
+---
+
+## [3.0.0] - 2026-11-19
+
+- **Breaking:** Greenland, Kyiv and Yangon now use `America/Nuuk`, `Europe/Kyiv` and `Asia/Yangon`, as in Rails 8.1. This applies to the `GL` region's `timezones`, `DeprecatedTimeZoneMapper.to_rails`, the time zone labels and `Worldwide::TimeZone.all`. To match a saved `America/Godthab`, `Europe/Kiev` or `Asia/Rangoon`, pass it through `DeprecatedTimeZoneMapper.to_supported` first. Greenland's label now shows `(GMT-02:00)`. [#687](https://github.com/Shopify/worldwide/pull/687)
+- `to_rails("America/Asuncion")` now returns `America/Asuncion` instead of `America/Halifax`, and Asunción has time zone labels. [#687](https://github.com/Shopify/worldwide/pull/687)
+- **Breaking:** Require Ruby 3.2 or later. [#687](https://github.com/Shopify/worldwide/pull/687)
+
+---
+
+## [2.4.0] - 2026-11-18
+
+- Add `Region#has_code?`, `Region#has_name?`, `Region#has_handle?`, `Region#neighbor?` and `Region#valid_zone_zip?`, for matching a zone by code, by name and by zip, and `Util.utf8_handle` and `Util.ascii_casecmp_substring?`, which they use. `valid_zone_zip?` checks a province's own `zip_prefixes`. `valid_zip?` is unchanged: it infers one province from the zip, so it can differ for a shared prefix or a zip shorter than a prefix. [#682](https://github.com/Shopify/worldwide/pull/682)
+- `Zip.normalize` no longer drops letters from a complete GB-style postcode that has extra characters after it, for example `"E1 6AN 1AA"`. `Zip.outcode` no longer raises `NoMethodError` for such input in GG, IM and JE. [#683](https://github.com/Shopify/worldwide/pull/683)
+- `Zip.find_country` gives no suggestion for a postal code that has no uppercase letters when no country matches the alleged country, and treats a blank country code like `nil` instead of raising `ArgumentError`. [#683](https://github.com/Shopify/worldwide/pull/683)
+- Add tests and fixtures that check which postal codes are valid for each country. [#683](https://github.com/Shopify/worldwide/pull/683)
+
+---
+
+## [2.3.0] - 2026-11-18
+
+- Add an `AGENTS.md` contribution guide and document when contributors need a changelog entry. [#686](https://github.com/Shopify/worldwide/pull/686)
+- Add the `postal:codes:import`, `postal:codes:check` and `postal:codes:zone_check` rake tasks. They build and check the `zip_prefixes` and `zips_crossing_provinces` data in `data/regions/<CC>.yml`. [#680](https://github.com/Shopify/worldwide/pull/680)
+- Correct Gabon's default currency from XOF to XAF, as listed in [ISO 4217](https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml). XOF remains supported. [#684](https://github.com/Shopify/worldwide/pull/684)
+
 ---
 
 ## [2.2.0] - 2026-11-12
