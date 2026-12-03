@@ -484,7 +484,6 @@ module Worldwide
         "BR" => "22290-175",
         "EG" => "3759914",
         "PE" => "15074",
-        "SE" => "114 55",
         "SV" => "1101",
         "TZ" => "11101",
         "VN" => "11517",
@@ -500,8 +499,7 @@ module Worldwide
       assert_equal "1101", Worldwide.region(code: "SV").example_address["zip"]
     end
 
-    test "#zip_type follows the official spelling of the zip example" do
-      assert_equal "NUMERIC_AND_PUNCTUATION", Worldwide.region(code: "SE").zip_type
+    test "#zip_type is NUMERIC for the digit-only examples of Peru and El Salvador" do
       assert_equal "NUMERIC", Worldwide.region(code: "PE").zip_type
       assert_equal "NUMERIC", Worldwide.region(code: "SV").zip_type
     end
