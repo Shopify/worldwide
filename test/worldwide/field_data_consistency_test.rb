@@ -112,9 +112,8 @@ module Worldwide
       errors.keys.each do |error_key|
         assert_msg = "Translation: " + file_name + " -- field_key: " + field_key + " -- error_key: " + error_key
 
-        # rubocop:disable Minitest/AssertWithExpectedArgument
+        # rubocop:disable-next Minitest/AssertWithExpectedArgument
         assert(error_key.end_with?("_instructional", "_informative"), assert_msg)
-        # rubocop:enable Minitest/AssertWithExpectedArgument
       end
     end
   end
