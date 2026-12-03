@@ -31,6 +31,8 @@ Or install it yourself as:
 
     $ gem install worldwide
 
+For JavaScript and TypeScript, the [`@shopify/worldwide`](https://www.npmjs.com/package/@shopify/worldwide) npm package covers joining and splitting extended address fields only (see its [README](https://github.com/Shopify/worldwide/blob/main/lang/typescript/README.md)).
+
 ### Usage  <!-- omit in toc -->
 
 `worldwide` depends on `ruby-i18n` being configured in a particular way.
@@ -424,7 +426,7 @@ $ address.split_address2
 
 The additional address fields that are part of each country's extended address format and their concatenation rules are defined in the country YAML files. For example:
 ```ruby
-# data/region/BR.yml
+# data/regions/BR.yml
 additional_address_fields:
   - name: streetName
     required: true
