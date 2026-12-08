@@ -362,7 +362,8 @@ module Worldwide
 
     # Some countries have spaces and/or hyphens in their postal codes.
     # We strip all spaces and hyphens before normalizing, and then put them back only in the spots where they are expected.
-    # This mapping is in the format (country_code) => [number_of_characters, character_to_insert, position]
+    # This mapping is in the format (country_code) => [[number_of_characters, character_to_insert, position]]
+    # The position is either a single index or an array of indexes when the code needs more than one separator.
     SPACES_AND_HYPHENS = {
       AC: [[7, " ", 4]],
       AI: [[6, "-", 2]],
@@ -395,6 +396,7 @@ module Worldwide
       # New-style Malta postal codes are 3 chars, a space, and then 4 digits
       MT: [[7, " ", 3], [5, " ", 3]],
 
+      NG: [[11, " ", [2, 4, 7, 9]]], # Source: https://postcode.gov.ng/, e.g. "LA 10 A03 FK 11"
       NL: [[6, " ", 4]],
       PL: [[5, "-", 2]],
       PN: [[7, " ", 4]],
@@ -509,7 +511,6 @@ module Worldwide
       "NC",
       "NE",
       "NF",
-      "NG",
       "NI",
       "NO",
       "NP",
@@ -611,7 +612,10 @@ module Worldwide
       return zip unless instructions
 
       instructions.each do |length, char, pos|
-        return "#{zip[0..(pos - 1)]}#{char}#{zip[pos..-1]}" if length == zip.length
+        next unless length == zip.length
+
+        # Insert from the end so that earlier positions stay valid.
+        return Array(pos).sort.reverse.reduce(zip) { |result, index| "#{result[0..(index - 1)]}#{char}#{result[index..-1]}" }
       end
 
       zip
@@ -961,11 +965,10 @@ module Worldwide
       return zip if zip.nil?
 
       m = zip.match(/^([1-9])000(00)?1$/)
-      if m.nil?
-        zip
-      else
-        "#{m[1]}00001"
-      end
+      return "#{m[1]}00001" unless m.nil?
+
+      # New 11-character codes are shown as "LA 10 A03 FK 11".
+      insert_spaces_and_hyphens(country_code: "NG", zip: zip)
     end
 
     # Users in SG do a couple of odd things:

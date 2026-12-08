@@ -39,6 +39,14 @@ module Worldwide
       assert_not @region.valid_zip?("9302831")
     end
 
+    test "normalized zip codes are valid for old and new formats" do
+      ["930283", "LA-10-A03-FK-11", "la10a03fk11"].each do |zip|
+        normalized = Zip.normalize(country_code: "NG", zip: zip)
+
+        assert @region.valid_zip?(normalized), "#{normalized} (from #{zip}) should be valid"
+      end
+    end
+
     test "the zip example is still valid" do
       assert @region.valid_zip?(@region.zip_example)
     end

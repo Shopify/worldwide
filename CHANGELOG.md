@@ -27,6 +27,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- Accept Nigeria's new 11-character postcode (for example `LA 10 A03 FK 11`), remove Nigeria from the numeric-only postal code countries, and show the new code with a space between each segment. [#622](https://github.com/Shopify/worldwide/pull/622)
+
 ---
 
 ## [1.29.0] - 2026-09-29
