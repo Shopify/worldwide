@@ -85,12 +85,52 @@ module Worldwide
     test "#configure applies changes to I18n.config by default" do
       I18n.config.expects(:enforce_available_locales=).never
       load_path = I18n.config.load_path
+      I18n.config.load_path = []
 
-      assert_changes(-> { I18n.config.load_path }) do
+      assert_changes(-> { I18n.config.load_path }, from: []) do
         assert_instance_of(I18n::Config, Worldwide::Config.configure_i18n)
       end
     ensure
       I18n.config.load_path = load_path
+    end
+
+    [false, true].each do |ignore_precomputed_paths|
+      test "#configure does not duplicate load paths when called again (ignore_precomputed_paths: #{ignore_precomputed_paths})" do
+        config = Worldwide::RubyI18nConfig.new
+        config.available_locales = [:en]
+        config.load_path = []
+        configure = -> { Worldwide::Config.configure_i18n(i18n_config: config, ignore_precomputed_paths: ignore_precomputed_paths) }
+
+        3.times { configure.call }
+
+        assert_equal config.load_path.uniq, config.load_path
+        assert_equal config.load_path.size, configure.call.load_path.size
+      end
+    end
+
+    test "#configure leaves entries already in the load path as they are" do
+      config = Worldwide::RubyI18nConfig.new
+      config.available_locales = [:en]
+      app_paths = ["/app/config/locales/a.en.yml", "/app/config/locales/b.en.yml", "/app/config/locales/a.en.yml"]
+      config.load_path = app_paths.dup
+
+      Worldwide::Config.configure_i18n(i18n_config: config)
+
+      assert_equal app_paths, config.load_path.first(app_paths.size)
+    end
+
+    test "#configure called again keeps an app's overrides after worldwide's files" do
+      config = Worldwide::RubyI18nConfig.new
+      config.available_locales = [:en]
+      config.load_path = []
+      overrides = "/app/config/locales/worldwide_overrides.en.yml"
+
+      worldwide_paths = Worldwide::Config.configure_i18n(i18n_config: config).load_path.dup
+      config.load_path += [overrides]
+      Worldwide::Config.configure_i18n(i18n_config: config)
+
+      assert_equal worldwide_paths + [overrides], config.load_path.first(worldwide_paths.size + 1)
+      assert_empty config.load_path.drop(worldwide_paths.size + 1) & worldwide_paths
     end
 
     test "#configure sets expected number of available locales on i18n config" do

@@ -103,11 +103,12 @@ module Worldwide
         locale_set = i18n_config.available_locales.map(&:to_s).to_set
         components = REQUIRED_CLDR_DATA + additional_components
 
-        i18n_config.load_path += if ignore_precomputed_paths
+        paths = if ignore_precomputed_paths
           Dir[File.join(Paths::CLDR_ROOT, "locales", "{#{locale_set.to_a.join(",")}}/{#{components.join(",")}}.{yml,rb}")]
         else
           cldr_precomputed_locale_paths(locale_set, components)
         end
+        add_load_paths(i18n_config, paths)
       end
 
       def cldr_precomputed_locale_paths(locale_set, components)
@@ -125,12 +126,19 @@ module Worldwide
 
         if ignore_precomputed_paths
           locales = locale_set.to_a
-          i18n_config.load_path += Dir[File.join(Paths::OTHER_DATA_ROOT, "*", "{#{locales.join(",")}}.{yml,rb}")]
-          i18n_config.load_path += Dir[File.join(Paths::REGIONS_ROOT, "{#{locales.join(",")}}.yml")]
+          add_load_paths(i18n_config, Dir[File.join(Paths::OTHER_DATA_ROOT, "*", "{#{locales.join(",")}}.{yml,rb}")])
+          add_load_paths(i18n_config, Dir[File.join(Paths::REGIONS_ROOT, "{#{locales.join(",")}}.yml")])
         else
-          i18n_config.load_path += other_data_path(locale_set)
-          i18n_config.load_path += regions_data_path(locale_set)
+          add_load_paths(i18n_config, other_data_path(locale_set))
+          add_load_paths(i18n_config, regions_data_path(locale_set))
         end
+      end
+
+      # Appends only the paths that aren't in the load path yet, and leaves the entries already there
+      # where they are. I18n gives precedence to later files, so appending a path again would put
+      # worldwide's file after an app's own and undo the app's overrides.
+      def add_load_paths(i18n_config, paths)
+        i18n_config.load_path += paths - i18n_config.load_path
       end
 
       def other_data_path(locale_set)

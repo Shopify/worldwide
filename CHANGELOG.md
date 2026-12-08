@@ -27,6 +27,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- Calling `Config.configure_i18n` again no longer appends worldwide's locale files to `I18n.load_path` a second time. Before, the repeat call put them after an app's own translation files, so worldwide's translations overrode the app's again, and the load path grew with every call. Entries already in the load path keep their position. [#755](https://github.com/Shopify/worldwide/pull/755)
+
+---
+
 ## [4.0.1] - 2026-12-11
 
 - Ireland (IE) accepts Eircodes with routing key `N91` (Mullingar) for County Meath (`MH`) as well as Westmeath (`WH`), by adding `N91` to `zips_crossing_provinces`. Before, a Meath address with an N91 Eircode failed postal code validation. An N91 Eircode still infers Westmeath. [#760](https://github.com/Shopify/worldwide/pull/760)
