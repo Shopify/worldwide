@@ -36,6 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - `Zip.outcode` no longer raises `NoMethodError` for an incomplete GG, IM or JE postcode with a two-digit district, such as `GY10` or `IM86`. It checks the district against the GB list of outcodes, which covers these postcodes. [#706](https://github.com/Shopify/worldwide/pull/706)
 - `Zip.normalize` returns the postal code unchanged for a region that has no ISO code, such as the world (`001`) or Latin America (`419`), instead of raising `NoMethodError`. [#707](https://github.com/Shopify/worldwide/pull/707)
 - Fix Spanish names of Costa Rica's provinces. CLDR gave four of the seven provinces a "Provincia de" prefix and the other three none. All seven now use the plain name, e.g. `Alajuela` instead of `Provincia de Alajuela`. [#743](https://github.com/Shopify/worldwide/pull/743)
+- The United Arab Emirates (AE) labels its `district` field "Area" in every language, with the same texts as its `neighborhood` field, for its structured address form. Before, `district` fell back to the generic "District" label. Flat and mode 2 forms don't change.
 
 ---
 
