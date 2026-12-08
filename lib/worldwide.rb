@@ -23,6 +23,7 @@ require "worldwide/currencies"
 require "worldwide/deprecated_time_zone_mapper"
 require "worldwide/discounts"
 require "worldwide/fields"
+require "worldwide/label"
 require "worldwide/lists"
 require "worldwide/names"
 require "worldwide/numbers"
@@ -66,6 +67,10 @@ module Worldwide
 
     def discounts
       Discounts
+    end
+
+    def label(name:)
+      Label.new(name: name)
     end
 
     def locale(code:)

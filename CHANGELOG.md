@@ -37,6 +37,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - `Zip.normalize` returns the postal code unchanged for a region that has no ISO code, such as the world (`001`) or Latin America (`419`), instead of raising `NoMethodError`. [#707](https://github.com/Shopify/worldwide/pull/707)
 - Fix Spanish names of Costa Rica's provinces. CLDR gave four of the seven provinces a "Provincia de" prefix and the other three none. All seven now use the plain name, e.g. `Alajuela` instead of `Provincia de Alajuela`. [#743](https://github.com/Shopify/worldwide/pull/743)
 - Recognize `Keralam` as an alternate name for Kerala (`IN-KL`). [#751](https://github.com/Shopify/worldwide/pull/751)
+- Add a label catalog: address field labels by name, not by country, in `data/regions/_labels`. `Worldwide.label(name: :town).label(locale: :nl)` returns `"Woonplaats"`, and `label_marked_optional` returns the optional text. A locale with no text falls back to English, as `Worldwide::Field#label` does, and an unknown name returns `nil`. The catalog holds five names: `house_number_and_addition`, `town` and `other_address_details` for the Dutch address form, and `neighborhood` and `district` for the Turkish address form. `town` has no optional text. The labels of each region do not change.
 
 ---
 

@@ -479,6 +479,25 @@ $ Worldwide.region(code: "CA").format_structured
 
 Not every country has a `format_structured`; those without one use `format` only. Whether a given store or API surface exposes the structured fields is that surface's decision. The labels for every field, including the structured ones, come from `Worldwide::Field` (`region.field(key: :district).label`).
 
+#### Labels by name
+
+Some address forms need a label that does not belong to one country. The label catalog in `data/regions/_labels` holds these labels by name. Each name has a label and, when the field can be optional, an optional label:
+
+```ruby
+$ Worldwide.label(name: :house_number_and_addition).label(locale: :nl)
+=> "Huisnummer & toevoeging"
+$ Worldwide.label(name: :house_number_and_addition).label_marked_optional(locale: :nl)
+=> "Huisnummer & toevoeging (optioneel)"
+$ Worldwide.label(name: :district).label(locale: :tr)
+=> "İlçe"
+$ Worldwide.label(name: :town).label_marked_optional(locale: :nl)
+=> nil
+$ Worldwide.label(name: :unknown).label
+=> nil
+```
+
+A locale that has no text for a name falls back to English, as `Worldwide::Field#label` does. The catalog holds `house_number_and_addition`, `town`, `other_address_details`, `neighborhood` and `district`. The labels of each region stay in `data/regions/<CC>/`.
+
 #### Validation
 
 ```ruby
