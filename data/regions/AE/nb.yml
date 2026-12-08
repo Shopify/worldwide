@@ -48,3 +48,42 @@ nb:
           warnings:
             contains_too_many_words: Vi anbefaler at området inneholder færre enn
               %{word_count} ord
+        district:
+          label:
+            optional: Område (valgfritt)
+            default: Område
+          errors:
+            contains_too_many_words_informative: Områdenavnet må inneholde færre enn
+              %{word_count} ord
+            contains_html_tags_instructional: Områdenavnet kan ikke inneholde HTML
+            contains_email_instructional: Områdenavnet kan ikke inneholde en e-postadresse
+            contains_url_informative: Områdenavnet kan ikke inneholde en URL-adresse
+            contains_emojis_instructional: Områdenavnet kan ikke inneholde emojier
+            contains_email_informative: Områdenavnet kan ikke inneholde en e-postadresse
+            contains_mathematical_symbols_instructional: Områdenavnet kan ikke inneholde
+              matematiske symboler
+            contains_mathematical_symbols_informative: Områdenavnet kan ikke inneholde
+              matematiske symboler
+            blank_informative: Område mangler
+            unknown_for_address_informative: Området kan være feil
+            contains_too_many_words_instructional: Områdenavnet må inneholde færre
+              enn %{word_count} ord
+            contains_emojis_informative: Områdenavnet kan ikke inneholde emojier
+            unknown_for_zip_informative: Området er ikke gyldig for %{zip}
+            contains_url_instructional: Områdenavnet kan ikke inneholde en URL-adresse
+            contains_restricted_characters_instructional: Områdenavnet kan bare inneholde
+              bokstaver, tall, lokale tegn og spesialtegn
+            blank_instructional: Angi et område
+            unknown_for_zip_instructional: Angi et gyldig område for %{zip}
+            contains_html_tags_informative: Områdenavnet kan ikke inneholde HTML
+            too_long_informative: Områdenavnet er for langt
+            contains_restricted_characters_informative: Områdenavnet kan ikke inneholde
+              ugyldige tegn
+            unknown_for_address_instructional: Området kan være feil
+            too_long_instructional: Områdenavnet er for langt (maksimalt %{limit}
+              tegn)
+            unknown_for_city_instructional: Angi et gyldig område for %{city}
+            unknown_for_city_informative: Området er ikke gyldig for %{city}
+          warnings:
+            contains_too_many_words: Områdenavnet bør inneholde færre enn %{word_count}
+              ord

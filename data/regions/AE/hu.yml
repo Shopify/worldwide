@@ -51,3 +51,47 @@ hu:
           warnings:
             contains_too_many_words: A tartománynév javasolt hossza kevesebb mint
               %{word_count} szó
+        district:
+          label:
+            optional: Körzet (nem kötelező)
+            default: Körzet
+          errors:
+            contains_too_many_words_informative: A körzet nevének %{word_count} szónál
+              rövidebbnek kell lennie
+            contains_html_tags_instructional: A körzet neve nem tartalmazhat HTML-kódot
+            contains_email_instructional: A körzet neve nem tartalmazhat e-mail-címet
+            contains_url_informative: A körzet neve nem tartalmazhat URL-címet
+            contains_emojis_instructional: A körzet neve nem tartalmazhat emodzsikat
+            contains_email_informative: A körzet neve nem tartalmazhat e-mail-címet
+            contains_mathematical_symbols_instructional: A körzet neve nem tartalmazhat
+              matematikai jeleket
+            contains_mathematical_symbols_informative: A körzet neve nem tartalmazhat
+              matematikai jeleket
+            blank_informative: Hiányzik a körzet
+            unknown_for_address_informative: Lehet, hogy a körzet neve hibás
+            contains_too_many_words_instructional: A körzet nevének %{word_count}
+              szónál rövidebbnek kell lennie
+            contains_emojis_informative: A körzet neve nem tartalmazhat emodzsikat
+            unknown_for_zip_informative: 'A körzet nem tartozik a következő irányítószámhoz:
+              %{zip}'
+            contains_url_instructional: A körzet neve nem tartalmazhat URL-címet
+            contains_restricted_characters_instructional: A körzet neve csak betűket,
+              számokat, a helyi írásrendszer karaktereit és speciális karaktereket
+              tartalmazhat
+            blank_instructional: Adja meg a körzetet
+            unknown_for_zip_instructional: 'Adjon meg a következő irányítószámhoz
+              tartozó körzetet: %{zip}'
+            contains_html_tags_informative: A körzet neve nem tartalmazhat HTML-kódot
+            too_long_informative: A körzet neve túl hosszú
+            contains_restricted_characters_informative: A körzet neve nem tartalmazhat
+              nem engedélyezett karaktereket
+            unknown_for_address_instructional: Lehet, hogy a körzet neve hibás
+            too_long_instructional: A körzet neve túl hosszú (legfeljebb %{limit}
+              karakter lehet)
+            unknown_for_city_instructional: 'Adjon meg a következő településhez tartozó
+              körzetet: %{city}'
+            unknown_for_city_informative: 'A körzet nem tartozik a következő településhez:
+              %{city}'
+          warnings:
+            contains_too_many_words: A körzet nevét ajánlott %{word_count} szónál
+              rövidebben megadni

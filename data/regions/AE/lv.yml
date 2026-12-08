@@ -49,3 +49,45 @@ lv:
           warnings:
             contains_too_many_words: Rajona nosaukumā ieteicams izmantot mazāk nekā
               %{word_count} vārdus
+        district:
+          label:
+            optional: Rajons (neobligāti)
+            default: Rajons
+          errors:
+            contains_too_many_words_informative: Rajona nosaukumā jābūt mazāk nekā
+              %{word_count} vārdiem
+            contains_html_tags_instructional: Rajona nosaukumā nedrīkst būt HTML
+            contains_email_instructional: Rajona nosaukumā nedrīkst būt e-pasta adrese
+            contains_url_informative: Rajona nosaukumā nedrīkst būt URL
+            contains_emojis_instructional: Rajona nosaukumā nedrīkst būt emocijzīmes
+            contains_email_informative: Rajona nosaukumā nedrīkst būt e-pasta adrese
+            contains_mathematical_symbols_instructional: Rajona nosaukumā nedrīkst
+              būt matemātiskie simboli
+            contains_mathematical_symbols_informative: Rajona nosaukumā nedrīkst būt
+              matemātiskie simboli
+            blank_informative: Nav norādīts rajons
+            unknown_for_address_informative: Iespējams, rajons norādīts nepareizi
+            contains_too_many_words_instructional: Rajona nosaukumā jābūt mazāk nekā
+              %{word_count} vārdiem
+            contains_emojis_informative: Rajona nosaukumā nedrīkst būt emocijzīmes
+            unknown_for_zip_informative: Rajons neatbilst norādītajam pasta indeksam
+              (%{zip})
+            contains_url_instructional: Rajona nosaukumā nedrīkst būt URL
+            contains_restricted_characters_instructional: Rajona nosaukumā drīkst
+              būt tikai burti, cipari, vietējās valodas rakstzīmes un speciālās rakstzīmes
+            blank_instructional: Ievadi rajonu
+            unknown_for_zip_instructional: Ievadi rajonu, kas atbilst norādītajam
+              pasta indeksam (%{zip})
+            contains_html_tags_informative: Rajona nosaukumā nedrīkst būt HTML
+            too_long_informative: Rajona nosaukums ir pārāk garš
+            contains_restricted_characters_informative: Rajona nosaukumā nedrīkst
+              būt neatļautas rakstzīmes
+            unknown_for_address_instructional: Iespējams, rajons norādīts nepareizi
+            too_long_instructional: 'Rajona nosaukums ir pārāk garš (maksimālais rakstzīmju
+              skaits: %{limit})'
+            unknown_for_city_instructional: Ievadi rajonu, kas atbilst norādītajai
+              pilsētai (%{city})
+            unknown_for_city_informative: Rajons neatbilst norādītajai pilsētai (%{city})
+          warnings:
+            contains_too_many_words: Rajona nosaukumā ieteicams izmantot mazāk nekā
+              %{word_count} vārdus

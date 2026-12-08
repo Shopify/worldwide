@@ -48,3 +48,41 @@ nl:
           warnings:
             contains_too_many_words: Geef minder dan %{word_count} woorden op voor
               het gebied
+        district:
+          label:
+            optional: Wijk (optioneel)
+            default: Wijk
+          errors:
+            contains_too_many_words_informative: De wijknaam moet minder dan %{word_count}
+              woorden bevatten
+            contains_html_tags_instructional: De wijknaam mag geen html bevatten
+            contains_email_instructional: De wijknaam mag geen e-mailadres bevatten
+            contains_url_informative: De wijknaam mag geen URL bevatten
+            contains_emojis_instructional: De wijknaam mag geen emoji's bevatten
+            contains_email_informative: De wijknaam mag geen e-mailadres bevatten
+            contains_mathematical_symbols_instructional: De wijknaam mag geen wiskundige
+              symbolen bevatten
+            contains_mathematical_symbols_informative: De wijknaam mag geen wiskundige
+              symbolen bevatten
+            blank_informative: De wijk ontbreekt
+            unknown_for_address_informative: De wijk klopt mogelijk niet
+            contains_too_many_words_instructional: De wijknaam moet minder dan %{word_count}
+              woorden bevatten
+            contains_emojis_informative: De wijknaam mag geen emoji's bevatten
+            unknown_for_zip_informative: De wijk is niet geldig voor %{zip}
+            contains_url_instructional: De wijknaam mag geen URL bevatten
+            contains_restricted_characters_instructional: De wijknaam mag alleen letters,
+              cijfers, lokale tekens en speciale tekens bevatten
+            blank_instructional: Voer een wijk in
+            unknown_for_zip_instructional: Voer een geldige wijk in voor %{zip}
+            contains_html_tags_informative: De wijknaam mag geen html bevatten
+            too_long_informative: De wijknaam is te lang
+            contains_restricted_characters_informative: De wijknaam mag geen niet-toegestane
+              tekens bevatten
+            unknown_for_address_instructional: De wijk klopt mogelijk niet
+            too_long_instructional: De wijknaam is te lang (maximaal %{limit} tekens)
+            unknown_for_city_instructional: Voer een geldige wijk in voor %{city}
+            unknown_for_city_informative: De wijk is niet geldig voor %{city}
+          warnings:
+            contains_too_many_words: De wijknaam bevat bij voorkeur minder dan %{word_count}
+              woorden

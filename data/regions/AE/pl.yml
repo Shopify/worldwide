@@ -49,3 +49,47 @@ pl:
           warnings:
             contains_too_many_words: Zaleca się, aby obszar zawierał mniej niż %{word_count}
               słów (słowa)
+        district:
+          label:
+            optional: Dzielnica (opcjonalnie)
+            default: Dzielnica
+          errors:
+            contains_too_many_words_informative: Nazwa dzielnicy musi zawierać mniej
+              niż %{word_count} słów
+            contains_html_tags_instructional: Nazwa dzielnicy nie może zawierać kodu
+              HTML
+            contains_email_instructional: Nazwa dzielnicy nie może zawierać adresu
+              e-mail
+            contains_url_informative: Nazwa dzielnicy nie może zawierać adresu URL
+            contains_emojis_instructional: Nazwa dzielnicy nie może zawierać emoji
+            contains_email_informative: Nazwa dzielnicy nie może zawierać adresu e-mail
+            contains_mathematical_symbols_instructional: Nazwa dzielnicy nie może
+              zawierać symboli matematycznych
+            contains_mathematical_symbols_informative: Nazwa dzielnicy nie może zawierać
+              symboli matematycznych
+            blank_informative: Brakuje nazwy dzielnicy
+            unknown_for_address_informative: Nazwa dzielnicy może być nieprawidłowa
+            contains_too_many_words_instructional: Nazwa dzielnicy musi zawierać mniej
+              niż %{word_count} słów
+            contains_emojis_informative: Nazwa dzielnicy nie może zawierać emoji
+            unknown_for_zip_informative: Dzielnica nie pasuje do kodu pocztowego %{zip}
+            contains_url_instructional: Nazwa dzielnicy nie może zawierać adresu URL
+            contains_restricted_characters_instructional: Nazwa dzielnicy może zawierać
+              tylko litery, cyfry, znaki lokalnego alfabetu i znaki specjalne
+            blank_instructional: Wpisz nazwę dzielnicy
+            unknown_for_zip_instructional: Wpisz prawidłową nazwę dzielnicy dla kodu
+              pocztowego %{zip}
+            contains_html_tags_informative: Nazwa dzielnicy nie może zawierać kodu
+              HTML
+            too_long_informative: Nazwa dzielnicy jest za długa
+            contains_restricted_characters_informative: Nazwa dzielnicy nie może zawierać
+              niedozwolonych znaków
+            unknown_for_address_instructional: Nazwa dzielnicy może być nieprawidłowa
+            too_long_instructional: Nazwa dzielnicy jest za długa (maksymalnie %{limit}
+              znaków)
+            unknown_for_city_instructional: Wpisz prawidłową nazwę dzielnicy dla miasta
+              %{city}
+            unknown_for_city_informative: Dzielnica nie pasuje do miasta %{city}
+          warnings:
+            contains_too_many_words: Nazwa dzielnicy powinna zawierać mniej niż %{word_count}
+              słów
