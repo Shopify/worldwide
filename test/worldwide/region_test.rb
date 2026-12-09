@@ -243,6 +243,17 @@ module Worldwide
       end
     end
 
+    test "#zone looks up Kerala by either name" do
+      india = Worldwide.region(code: "IN")
+
+      ["Kerala", "Keralam"].each do |name|
+        zone = india.zone(name:)
+
+        assert_equal "IN-KL", zone&.iso_code, name
+        assert_equal "Kerala", zone.legacy_name, name
+      end
+    end
+
     test "#zone can look up Malaysian zones by their alternate names" do
       my = Worldwide.region(code: "MY")
 

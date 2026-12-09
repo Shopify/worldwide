@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- The United Arab Emirates (AE) labels its `district` field "Area", with the same texts as its `neighborhood` field, for its structured address form. Before, `district` fell back to the generic "District" label. Flat and mode 2 forms don't change. [#752](https://github.com/Shopify/worldwide/pull/752)
 - Add Inuvik (`America/Inuvik`) to `Worldwide::TimeZone.all` as "(GMT-06:00) Northwest Territories (Inuvik)". Rails 8.2 adds it as "Northwest Territories"; listing it on every Rails version keeps the list the same across versions. `to_rails` still maps it to `America/Regina`. [#697](https://github.com/Shopify/worldwide/pull/697)
 - Sierra Leone (SL) uses the leone redenominated in 2022 (SLE) instead of the old leone (SLL), and SLE gets its ISO 4217 numeric code, 925. SLL stays defined. [#714](https://github.com/Shopify/worldwide/pull/714)
 - Curaçao (CW) and Sint Maarten (SX) use the Caribbean guilder (XCG), which replaced the Netherlands Antillean guilder (ANG) on 2025-03-31. ANG stays defined. ISO numeric code 532 moves from ANG to XCG, as in ISO 4217 List One: `Worldwide::Currencies.alpha_code_for(532)` returns `"XCG"` instead of `"ANG"`, `numeric_code_for("ANG")` returns `nil`, and `Worldwide.region(code: "CW").currency.numeric_code` stays 532. [#711](https://github.com/Shopify/worldwide/pull/711)
@@ -36,7 +37,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - `Zip.outcode` no longer raises `NoMethodError` for an incomplete GG, IM or JE postcode with a two-digit district, such as `GY10` or `IM86`. It checks the district against the GB list of outcodes, which covers these postcodes. [#706](https://github.com/Shopify/worldwide/pull/706)
 - `Zip.normalize` returns the postal code unchanged for a region that has no ISO code, such as the world (`001`) or Latin America (`419`), instead of raising `NoMethodError`. [#707](https://github.com/Shopify/worldwide/pull/707)
 - Fix Spanish names of Costa Rica's provinces. CLDR gave four of the seven provinces a "Provincia de" prefix and the other three none. All seven now use the plain name, e.g. `Alajuela` instead of `Provincia de Alajuela`. [#743](https://github.com/Shopify/worldwide/pull/743)
-- The United Arab Emirates (AE) labels its `district` field "Area", with the same texts as its `neighborhood` field, for its structured address form. Before, `district` fell back to the generic "District" label. Flat and mode 2 forms don't change. [#752](https://github.com/Shopify/worldwide/pull/752)
+- Recognize `Keralam` as an alternate name for Kerala (`IN-KL`). [#751](https://github.com/Shopify/worldwide/pull/751)
 
 ---
 
