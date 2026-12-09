@@ -36,6 +36,11 @@ module Worldwide
       )
     end
 
+    test "numeric_only_zip? and pure_numeric_only_zip? return false for NG because new codes contain letters" do
+      assert_equal(false, Zip.numeric_only_zip?(country_code: "NG"))
+      assert_equal(false, Zip.pure_numeric_only_zip?(country_code: "NG"))
+    end
+
     test "find_country returns expected countries" do
       [
         [:AD, "25700", :ES], # La Seu d'Urgell
@@ -395,6 +400,37 @@ module Worldwide
         actual = Zip.normalize(country_code: :NG, zip: zip)
 
         assert_equal expected, actual, "#{zip} should normalize to #{expected}"
+      end
+    end
+
+    test "normalize keeps the letters of new 11-character NG postal codes and inserts a space between segments" do
+      [
+        ["LA-10-A03-FK-11", "LA 10 A03 FK 11"],
+        ["LA 10 A03 FK 11", "LA 10 A03 FK 11"],
+        ["LA10A03FK11", "LA 10 A03 FK 11"],
+        ["la10a03fk11", "LA 10 A03 FK 11"],
+        ["EK-01-A03-FK-01", "EK 01 A03 FK 01"],
+        ["LA-12-345-AB-99", "LA 12 345 AB 99"],
+      ].each do |zip, expected|
+        assert_equal expected, Zip.normalize(country_code: :NG, zip: zip), "#{zip} should normalize to #{expected}"
+        assert_equal expected, Zip.normalize(country_code: :NG, zip: zip, strip_extraneous_characters: true), "#{zip} should normalize to #{expected} when stripping extraneous characters"
+      end
+    end
+
+    test "normalize leaves old 6-digit NG postal codes without separators" do
+      [
+        ["930283", "930283"],
+        ["100 001", "100001"],
+        ["100-001", "100001"],
+      ].each do |zip, expected|
+        assert_equal expected, Zip.normalize(country_code: :NG, zip: zip), "#{zip} should normalize to #{expected}"
+        assert_equal expected, Zip.normalize(country_code: :NG, zip: zip, strip_extraneous_characters: true), "#{zip} should normalize to #{expected} when stripping extraneous characters"
+      end
+    end
+
+    test "normalize returns malformed NG postal codes unchanged" do
+      ["LA-10-A03-FK-1", "LA-00-A03-FK-11", "93028"].each do |zip|
+        assert_equal zip, Zip.normalize(country_code: :NG, zip: zip), "#{zip} should not be changed"
       end
     end
 
