@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- Calling `Config.configure_i18n` again no longer appends worldwide's locale files to `I18n.load_path` a second time. Before, the repeat call put them after an app's own translation files, so worldwide's translations overrode the app's again, and the load path grew with every call. Entries already in the load path keep their position. [#755](https://github.com/Shopify/worldwide/pull/755)
 - Add Inuvik (`America/Inuvik`) to `Worldwide::TimeZone.all` as "(GMT-06:00) Northwest Territories (Inuvik)". Rails 8.2 adds it as "Northwest Territories"; listing it on every Rails version keeps the list the same across versions. `to_rails` still maps it to `America/Regina`. [#697](https://github.com/Shopify/worldwide/pull/697)
 - Sierra Leone (SL) uses the leone redenominated in 2022 (SLE) instead of the old leone (SLL), and SLE gets its ISO 4217 numeric code, 925. SLL stays defined. [#714](https://github.com/Shopify/worldwide/pull/714)
 - Curaçao (CW) and Sint Maarten (SX) use the Caribbean guilder (XCG), which replaced the Netherlands Antillean guilder (ANG) on 2025-03-31. ANG stays defined. ISO numeric code 532 moves from ANG to XCG, as in ISO 4217 List One: `Worldwide::Currencies.alpha_code_for(532)` returns `"XCG"` instead of `"ANG"`, `numeric_code_for("ANG")` returns `nil`, and `Worldwide.region(code: "CW").currency.numeric_code` stays 532. [#711](https://github.com/Shopify/worldwide/pull/711)
