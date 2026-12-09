@@ -86,6 +86,7 @@ Here the list of the features we currently support:
   - [Formatting](#formatting)
   - [Validation](#validation)
   - [Auto-correction](#auto-correction)
+- [🧩  Address Components](#--address-components)
 - [🗓  / ⌚  Date and Time formats](#-----date-and-time-formats)
   - [Calendar quarter formatting](#calendar-quarter-formatting)
 - [📅  Calendar Information](#--calendar-information)
@@ -572,6 +573,33 @@ $ atlanta_address.country_code
 $ atlanta_address.valid?
 => true
 ```
+
+### 🧩  Address Components
+
+Address Components is a public, machine-readable, country-level description of how an address is shaped, generated from this gem's region data for consumers who do not use Ruby: wallets, browsers, autofill providers, integrators, and documentation.
+
+```sh
+$ RELEASE=2026-12-07 bundle exec rake address_components:export
+Wrote 243 countries (5 structured) to dist/address-components/ (schema 1.0.0, release 2026-12-07)
+```
+
+The output directory holds `address-components.json`, `manifest.json` and a copy of [`schema/address-components.schema.json`](schema/address-components.schema.json). Nothing is committed; a test generates the artifact and validates it against the schema on every run.
+
+For each country the artifact carries:
+
+- `code`, `name`, and `coverage`: `structured` where the country has a layout with separate fields for some combination of street name, street number and district, `flat` where it uses address lines. Every country is in the artifact; `coverage` says which layouts it has.
+- `fields`: every field in any layout, with its `label`, `kind` (`standard` or `component`), and `requirement`:
+  - `required` and `optional` are the country-level default, which a merchant can override where configuration allows.
+  - `configurable` means the merchant's configuration determines whether the field is hidden, optional or required, not the country (`company`, `phone`). Don't treat it as `required` or `optional`.
+  - `fixedValue`, when present, is the value of the field for every address in the country, such as the single postal code of Gibraltar or the city of Singapore. Supply it without asking the buyer. A field with a fixed value can be absent from every layout.
+- `layouts.edit` and `layouts.show`, each with `flat` and `structured`: rows of field keys for a form (`edit`) and for display (`show`). Both `structured` layouts are `null` for a `flat` country. `show` rows may contain literal text, as `{ "text": "〒" }`; the schema describes how to render a row.
+- `postalCode.used`: whether the country uses postal codes. Some territories with a single fixed code show it without collecting it.
+
+Two versions travel with the artifact. `schemaVersion` is semver and versions the shape of the JSON: a consumer checks it to know whether their parser still works. `release` is a date and versions the content: a newer date means newer country facts, with the shape possibly unchanged. Neither is this gem's version, which the manifest records as provenance.
+
+A minor version can add optional properties and field keys. Ignore properties you don't recognize, at any level, and render a field key you don't know as a text input with its `label` and `requirement`. The schema allows both, so a newer minor version still validates against an older schema of the same major version.
+
+Field keys are the artifact's vocabulary (`postalCode`, `provinceCode`, `countryCode`, `additionalInformation`), not the parameter names of any particular API. The artifact and its schema are the contract; the Ruby methods the exporter reads are not part of it. The artifact is not a validation contract, not shop configuration, and not a statement of which countries Shopify supports.
 
 ### 🗓  / ⌚  Date and Time formats
 ```ruby
