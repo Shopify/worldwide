@@ -41,3 +41,34 @@ ja:
             contains_email_informative: 地域にメールアドレスを含めることはできません
           warnings:
             contains_too_many_words: エリアは%{word_count}文字未満が推奨されています
+        district:
+          label:
+            optional: 地区（任意）
+            default: 地区
+          errors:
+            contains_too_many_words_informative: 地区の単語数は %{word_count} 語未満にする必要があります。
+            contains_html_tags_instructional: 地区には HTML を入力できません。
+            contains_email_instructional: 地区にはメールアドレスを入力できません。
+            contains_url_informative: 地区には URL を入力できません。
+            contains_emojis_instructional: 地区には絵文字を入力できません。
+            contains_email_informative: 地区にはメールアドレスを入力できません。
+            contains_mathematical_symbols_instructional: 地区には数学記号を入力できません。
+            contains_mathematical_symbols_informative: 地区には数学記号を入力できません。
+            blank_informative: 地区が未入力です。
+            unknown_for_address_informative: 地区が正しくない可能性があります。
+            contains_too_many_words_instructional: 地区は %{word_count} 語未満で入力してください。
+            contains_emojis_informative: 地区には絵文字を入力できません。
+            unknown_for_zip_informative: 地区が %{zip} に対応していません。
+            contains_url_instructional: 地区には URL を入力できません。
+            contains_restricted_characters_instructional: 地区に使用できるのは、英字、数字、現地語の文字、特殊文字のみです。
+            blank_instructional: 地区を入力してください。
+            unknown_for_zip_instructional: "%{zip} に対応する有効な地区を入力してください。"
+            contains_html_tags_informative: 地区には HTML を入力できません。
+            too_long_informative: 地区の文字数が多すぎます。
+            contains_restricted_characters_informative: 地区には使用できない文字を含めることはできません。
+            unknown_for_address_instructional: 地区が正しくない可能性があります。
+            too_long_instructional: 地区の文字数が多すぎます（最大 %{limit} 文字）。
+            unknown_for_city_instructional: "%{city} に対応する有効な地区を入力してください。"
+            unknown_for_city_informative: 地区が %{city} に対応していません。
+          warnings:
+            contains_too_many_words: 地区は %{word_count} 語未満で入力することをおすすめします。

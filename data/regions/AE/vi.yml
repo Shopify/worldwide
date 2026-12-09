@@ -48,3 +48,41 @@ vi:
             contains_email_informative: Khu vực không được chứa địa chỉ email
           warnings:
             contains_too_many_words: Khu vực nên có tối đa %{word_count} từ
+        district:
+          label:
+            optional: Khu vực (không bắt buộc)
+            default: Khu vực
+          errors:
+            contains_too_many_words_informative: Khu vực phải có ít hơn %{word_count}
+              từ
+            contains_html_tags_instructional: Khu vực không được chứa HTML
+            contains_email_instructional: Khu vực không được chứa địa chỉ email
+            contains_url_informative: Khu vực không được chứa URL
+            contains_emojis_instructional: Khu vực không được chứa biểu tượng cảm
+              xúc
+            contains_email_informative: Khu vực không được chứa địa chỉ email
+            contains_mathematical_symbols_instructional: Khu vực không được chứa ký
+              hiệu toán học
+            contains_mathematical_symbols_informative: Khu vực không được chứa ký
+              hiệu toán học
+            blank_informative: Chưa nhập khu vực
+            unknown_for_address_informative: Khu vực có thể không chính xác
+            contains_too_many_words_instructional: Khu vực phải có ít hơn %{word_count}
+              từ
+            contains_emojis_informative: Khu vực không được chứa biểu tượng cảm xúc
+            unknown_for_zip_informative: Khu vực không hợp lệ cho %{zip}
+            contains_url_instructional: Khu vực không được chứa URL
+            contains_restricted_characters_instructional: Khu vực chỉ được chứa chữ
+              cái, chữ số, ký tự bản địa và ký tự đặc biệt
+            blank_instructional: Nhập khu vực
+            unknown_for_zip_instructional: Nhập khu vực hợp lệ cho %{zip}
+            contains_html_tags_informative: Khu vực không được chứa HTML
+            too_long_informative: Tên khu vực quá dài
+            contains_restricted_characters_informative: Khu vực không được chứa ký
+              tự bị hạn chế
+            unknown_for_address_instructional: Khu vực có thể không chính xác
+            too_long_instructional: Tên khu vực quá dài (tối đa %{limit} ký tự)
+            unknown_for_city_instructional: Nhập khu vực hợp lệ cho %{city}
+            unknown_for_city_informative: Khu vực không hợp lệ cho %{city}
+          warnings:
+            contains_too_many_words: Khu vực nên có ít hơn %{word_count} từ

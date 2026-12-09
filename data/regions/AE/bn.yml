@@ -48,3 +48,40 @@ bn:
           warnings:
             contains_too_many_words: এলাকাতে %{word_count}-এর কম শব্দ রাখার পরামর্শ
               দেওয়া হচ্ছে
+        district:
+          label:
+            optional: এলাকা (ঐচ্ছিক)
+            default: এলাকা
+          errors:
+            contains_too_many_words_informative: এলাকার নাম %{word_count}টির কম শব্দে
+              লিখতে হবে
+            contains_html_tags_instructional: এলাকার নামে HTML থাকা যাবে না
+            contains_email_instructional: এলাকার নামে ইমেইল ঠিকানা থাকা যাবে না
+            contains_url_informative: এলাকার নামে URL থাকা যাবে না
+            contains_emojis_instructional: এলাকার নামে ইমোজি থাকা যাবে না
+            contains_email_informative: এলাকার নামে ইমেইল ঠিকানা থাকা যাবে না
+            contains_mathematical_symbols_instructional: এলাকার নামে গাণিতিক চিহ্ন
+              থাকা যাবে না
+            contains_mathematical_symbols_informative: এলাকার নামে গাণিতিক চিহ্ন থাকা
+              যাবে না
+            blank_informative: এলাকার নাম দেওয়া হয়নি
+            unknown_for_address_informative: এলাকার নাম ভুল হতে পারে
+            contains_too_many_words_instructional: এলাকার নাম %{word_count}টির কম
+              শব্দে লিখতে হবে
+            contains_emojis_informative: এলাকার নামে ইমোজি থাকা যাবে না
+            unknown_for_zip_informative: "%{zip}-এর জন্য এলাকার নাম সঠিক নয়"
+            contains_url_instructional: এলাকার নামে URL থাকা যাবে না
+            contains_restricted_characters_instructional: এলাকার নামে শুধু অক্ষর,
+              সংখ্যা, স্থানীয় ভাষার অক্ষর এবং বিশেষ চিহ্ন থাকতে পারে
+            blank_instructional: এলাকার নাম লিখুন
+            unknown_for_zip_instructional: "%{zip}-এর জন্য সঠিক এলাকার নাম লিখুন"
+            contains_html_tags_informative: এলাকার নামে HTML থাকা যাবে না
+            too_long_informative: এলাকার নাম খুব দীর্ঘ
+            contains_restricted_characters_informative: এলাকার নামে নিষিদ্ধ অক্ষর
+              বা চিহ্ন থাকা যাবে না
+            unknown_for_address_instructional: এলাকার নাম ভুল হতে পারে
+            too_long_instructional: এলাকার নাম খুব দীর্ঘ (সর্বোচ্চ %{limit}টি অক্ষর)
+            unknown_for_city_instructional: "%{city}-এর জন্য সঠিক এলাকার নাম লিখুন"
+            unknown_for_city_informative: "%{city}-এর জন্য এলাকার নাম সঠিক নয়"
+          warnings:
+            contains_too_many_words: এলাকার নাম %{word_count}টির কম শব্দে লেখা উচিত

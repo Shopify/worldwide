@@ -45,3 +45,35 @@ th:
           warnings:
             contains_too_many_words: ชื่อพื้นที่ควรมีความยาวน้อยกว่า %{word_count}
               คำ
+        district:
+          label:
+            optional: เขต (ไม่บังคับ)
+            default: เขต
+          errors:
+            contains_too_many_words_informative: ชื่อเขตต้องมีน้อยกว่า%{word_count}คำ
+            contains_html_tags_instructional: ชื่อเขตต้องไม่มี HTML
+            contains_email_instructional: ชื่อเขตต้องไม่มีที่อยู่อีเมล
+            contains_url_informative: ชื่อเขตต้องไม่มี URL
+            contains_emojis_instructional: ชื่อเขตต้องไม่มีอีโมจิ
+            contains_email_informative: ชื่อเขตต้องไม่มีที่อยู่อีเมล
+            contains_mathematical_symbols_instructional: ชื่อเขตต้องไม่มีสัญลักษณ์ทางคณิตศาสตร์
+            contains_mathematical_symbols_informative: ชื่อเขตต้องไม่มีสัญลักษณ์ทางคณิตศาสตร์
+            blank_informative: ไม่ได้ระบุเขต
+            unknown_for_address_informative: เขตอาจไม่ถูกต้อง
+            contains_too_many_words_instructional: ชื่อเขตต้องมีน้อยกว่า%{word_count}คำ
+            contains_emojis_informative: ชื่อเขตต้องไม่มีอีโมจิ
+            unknown_for_zip_informative: เขตไม่ตรงกับรหัสไปรษณีย์%{zip}
+            contains_url_instructional: ชื่อเขตต้องไม่มี URL
+            contains_restricted_characters_instructional: ชื่อเขตใช้ได้เฉพาะตัวอักษร
+              ตัวเลข อักขระภาษาท้องถิ่นและอักขระพิเศษเท่านั้น
+            blank_instructional: โปรดป้อนเขต
+            unknown_for_zip_instructional: โปรดป้อนเขตที่ตรงกับรหัสไปรษณีย์%{zip}
+            contains_html_tags_informative: ชื่อเขตต้องไม่มี HTML
+            too_long_informative: ชื่อเขตยาวเกินไป
+            contains_restricted_characters_informative: ชื่อเขตต้องไม่มีอักขระที่ไม่อนุญาตให้ใช้
+            unknown_for_address_instructional: เขตอาจไม่ถูกต้อง
+            too_long_instructional: ชื่อเขตยาวเกินไป (สูงสุด%{limit}อักขระ)
+            unknown_for_city_instructional: โปรดป้อนเขตที่ถูกต้องสำหรับ%{city}
+            unknown_for_city_informative: เขตไม่ตรงกับ%{city}
+          warnings:
+            contains_too_many_words: แนะนำให้ชื่อเขตมีน้อยกว่า%{word_count}คำ

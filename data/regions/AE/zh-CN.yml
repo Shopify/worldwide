@@ -41,3 +41,34 @@ zh-CN:
             contains_email_informative: 地区不能包含电子邮件地址
           warnings:
             contains_too_many_words: 建议区域少于 %{word_count} 个字词
+        district:
+          label:
+            optional: 区域（选填）
+            default: 区域
+          errors:
+            contains_too_many_words_informative: 区域名称必须少于 %{word_count} 个单词
+            contains_html_tags_instructional: 区域不能包含 HTML
+            contains_email_instructional: 区域不能包含电子邮件地址
+            contains_url_informative: 区域不能包含 URL
+            contains_emojis_instructional: 区域不能包含表情符号
+            contains_email_informative: 区域不能包含电子邮件地址
+            contains_mathematical_symbols_instructional: 区域不能包含数学符号
+            contains_mathematical_symbols_informative: 区域不能包含数学符号
+            blank_informative: 未填写区域
+            unknown_for_address_informative: 区域可能不正确
+            contains_too_many_words_instructional: 区域名称必须少于 %{word_count} 个单词
+            contains_emojis_informative: 区域不能包含表情符号
+            unknown_for_zip_informative: 区域与邮政编码 %{zip} 不匹配
+            contains_url_instructional: 区域不能包含 URL
+            contains_restricted_characters_instructional: 区域只能包含字母、数字、当地文字和特殊字符
+            blank_instructional: 请输入区域
+            unknown_for_zip_instructional: 请输入邮政编码 %{zip} 对应的有效区域
+            contains_html_tags_informative: 区域不能包含 HTML
+            too_long_informative: 区域名称过长
+            contains_restricted_characters_informative: 区域不能包含禁用字符
+            unknown_for_address_instructional: 区域可能不正确
+            too_long_instructional: 区域名称过长（最多 %{limit} 个字符）
+            unknown_for_city_instructional: 请输入 %{city} 的有效区域
+            unknown_for_city_informative: 区域与 %{city} 不匹配
+          warnings:
+            contains_too_many_words: 建议区域名称少于 %{word_count} 个单词
