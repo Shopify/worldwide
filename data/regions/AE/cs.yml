@@ -49,3 +49,44 @@ cs:
           warnings:
             contains_too_many_words: 'Doporučuje se, aby název oblasti obsahoval méně
               než tento počet slov: %{word_count}.'
+        district:
+          label:
+            optional: Oblast (nepovinné)
+            default: Oblast
+          errors:
+            contains_too_many_words_informative: Název oblasti musí obsahovat méně
+              než %{word_count} slov
+            contains_html_tags_instructional: Název oblasti nesmí obsahovat HTML
+            contains_email_instructional: Název oblasti nesmí obsahovat e-mailovou
+              adresu
+            contains_url_informative: Název oblasti nesmí obsahovat URL
+            contains_emojis_instructional: Název oblasti nesmí obsahovat emoji
+            contains_email_informative: Název oblasti nesmí obsahovat e-mailovou adresu
+            contains_mathematical_symbols_instructional: Název oblasti nesmí obsahovat
+              matematické symboly
+            contains_mathematical_symbols_informative: Název oblasti nesmí obsahovat
+              matematické symboly
+            blank_informative: Oblast chybí
+            unknown_for_address_informative: Oblast může být nesprávná
+            contains_too_many_words_instructional: Název oblasti musí obsahovat méně
+              než %{word_count} slov
+            contains_emojis_informative: Název oblasti nesmí obsahovat emoji
+            unknown_for_zip_informative: Oblast není platná pro PSČ %{zip}
+            contains_url_instructional: Název oblasti nesmí obsahovat URL
+            contains_restricted_characters_instructional: Název oblasti může obsahovat
+              pouze písmena, číslice, znaky místní abecedy a speciální znaky
+            blank_instructional: Zadejte prosím oblast
+            unknown_for_zip_instructional: Zadejte prosím platnou oblast pro PSČ %{zip}
+            contains_html_tags_informative: Název oblasti nesmí obsahovat HTML
+            too_long_informative: Název oblasti je příliš dlouhý
+            contains_restricted_characters_informative: Název oblasti nesmí obsahovat
+              nepovolené znaky
+            unknown_for_address_instructional: Oblast může být nesprávná
+            too_long_instructional: Název oblasti je příliš dlouhý (maximum je %{limit}
+              znaků)
+            unknown_for_city_instructional: Zadejte prosím platnou oblast pro město
+              %{city}
+            unknown_for_city_informative: Oblast není platná pro město %{city}
+          warnings:
+            contains_too_many_words: Název oblasti by měl obsahovat méně než %{word_count}
+              slov

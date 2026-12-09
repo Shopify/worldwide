@@ -48,3 +48,46 @@ de:
           warnings:
             contains_too_many_words: Es wird empfohlen, dass das Gebiet weniger als
               %{word_count} Wörter enthält
+        district:
+          label:
+            optional: Gebiet (optional)
+            default: Gebiet
+          errors:
+            contains_too_many_words_informative: Die Gebietsangabe muss weniger als
+              %{word_count} Wörter enthalten
+            contains_html_tags_instructional: Die Gebietsangabe darf kein HTML enthalten
+            contains_email_instructional: Die Gebietsangabe darf keine E-Mail-Adresse
+              enthalten
+            contains_url_informative: Die Gebietsangabe darf keine URL enthalten
+            contains_emojis_instructional: Die Gebietsangabe darf keine Emojis enthalten
+            contains_email_informative: Die Gebietsangabe darf keine E-Mail-Adresse
+              enthalten
+            contains_mathematical_symbols_instructional: Die Gebietsangabe darf keine
+              mathematischen Symbole enthalten
+            contains_mathematical_symbols_informative: Die Gebietsangabe darf keine
+              mathematischen Symbole enthalten
+            blank_informative: Die Gebietsangabe fehlt
+            unknown_for_address_informative: Die Gebietsangabe ist möglicherweise
+              falsch
+            contains_too_many_words_instructional: Die Gebietsangabe muss weniger
+              als %{word_count} Wörter enthalten
+            contains_emojis_informative: Die Gebietsangabe darf keine Emojis enthalten
+            unknown_for_zip_informative: Die Gebietsangabe ist für %{zip} ungültig
+            contains_url_instructional: Die Gebietsangabe darf keine URL enthalten
+            contains_restricted_characters_instructional: Die Gebietsangabe darf nur
+              Buchstaben, Zahlen, landesspezifische Zeichen und Sonderzeichen enthalten
+            blank_instructional: Gib ein Gebiet ein
+            unknown_for_zip_instructional: Gib ein gültiges Gebiet für %{zip} ein
+            contains_html_tags_informative: Die Gebietsangabe darf kein HTML enthalten
+            too_long_informative: Die Gebietsangabe ist zu lang
+            contains_restricted_characters_informative: Die Gebietsangabe darf keine
+              unzulässigen Zeichen enthalten
+            unknown_for_address_instructional: Die Gebietsangabe ist möglicherweise
+              falsch
+            too_long_instructional: Die Gebietsangabe ist zu lang (maximal %{limit}
+              Zeichen)
+            unknown_for_city_instructional: Gib ein gültiges Gebiet für %{city} ein
+            unknown_for_city_informative: Die Gebietsangabe ist für %{city} ungültig
+          warnings:
+            contains_too_many_words: Die Gebietsangabe sollte weniger als %{word_count}
+              Wörter enthalten
