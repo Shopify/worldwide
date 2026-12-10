@@ -49,3 +49,42 @@ fi:
           warnings:
             contains_too_many_words: Alueen pituudeksi suositellaan alle %{word_count}
               sanaa
+        district:
+          label:
+            optional: Alue (valinnainen)
+            default: Alue
+          errors:
+            contains_too_many_words_informative: Alueen nimessä on oltava alle %{word_count}
+              sanaa
+            contains_html_tags_instructional: Alueen nimessä ei saa olla HTML-koodia
+            contains_email_instructional: Alueen nimessä ei saa olla sähköpostiosoitetta
+            contains_url_informative: Alueen nimessä ei saa olla URL-osoitetta
+            contains_emojis_instructional: Alueen nimessä ei saa olla emojeja
+            contains_email_informative: Alueen nimessä ei saa olla sähköpostiosoitetta
+            contains_mathematical_symbols_instructional: Alueen nimessä ei saa olla
+              matemaattisia symboleja
+            contains_mathematical_symbols_informative: Alueen nimessä ei saa olla
+              matemaattisia symboleja
+            blank_informative: Alue puuttuu
+            unknown_for_address_informative: Alue voi olla virheellinen
+            contains_too_many_words_instructional: Alueen nimessä on oltava alle %{word_count}
+              sanaa
+            contains_emojis_informative: Alueen nimessä ei saa olla emojeja
+            unknown_for_zip_informative: Alue ei vastaa postinumeroa %{zip}
+            contains_url_instructional: Alueen nimessä ei saa olla URL-osoitetta
+            contains_restricted_characters_instructional: Alueen nimessä saa olla
+              vain kirjaimia, numeroita, paikallisia kirjoitusmerkkejä ja erikoismerkkejä
+            blank_instructional: Anna alue
+            unknown_for_zip_instructional: Anna postinumeroa %{zip} vastaava alue
+            contains_html_tags_informative: Alueen nimessä ei saa olla HTML-koodia
+            too_long_informative: Alueen nimi on liian pitkä
+            contains_restricted_characters_informative: Alueen nimessä ei saa olla
+              kiellettyjä merkkejä
+            unknown_for_address_instructional: Alue voi olla virheellinen
+            too_long_instructional: Alueen nimi on liian pitkä (enintään %{limit}
+              merkkiä)
+            unknown_for_city_instructional: Anna kaupunkia %{city} vastaava alue
+            unknown_for_city_informative: Alue ei vastaa kaupunkia %{city}
+          warnings:
+            contains_too_many_words: Alueen nimen suositeltu pituus on alle %{word_count}
+              sanaa

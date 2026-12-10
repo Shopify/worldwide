@@ -48,3 +48,42 @@ da:
           warnings:
             contains_too_many_words: Det anbefales, at distrikt indeholder færre end
               %{word_count} ord
+        district:
+          label:
+            optional: Område (valgfrit)
+            default: Område
+          errors:
+            contains_too_many_words_informative: Området skal angives med færre end
+              %{word_count} ord
+            contains_html_tags_instructional: Området må ikke indeholde HTML
+            contains_email_instructional: Området må ikke indeholde en mailadresse
+            contains_url_informative: Området må ikke indeholde en webadresse
+            contains_emojis_instructional: Området må ikke indeholde emojis
+            contains_email_informative: Området må ikke indeholde en mailadresse
+            contains_mathematical_symbols_instructional: Området må ikke indeholde
+              matematiske symboler
+            contains_mathematical_symbols_informative: Området må ikke indeholde matematiske
+              symboler
+            blank_informative: Området mangler
+            unknown_for_address_informative: Området er muligvis forkert
+            contains_too_many_words_instructional: Området skal angives med færre
+              end %{word_count} ord
+            contains_emojis_informative: Området må ikke indeholde emojis
+            unknown_for_zip_informative: Området er ikke gyldigt for %{zip}
+            contains_url_instructional: Området må ikke indeholde en webadresse
+            contains_restricted_characters_instructional: Området må kun indeholde
+              bogstaver, tal, lokale tegn og specialtegn
+            blank_instructional: Angiv et område
+            unknown_for_zip_instructional: Angiv et gyldigt område for %{zip}
+            contains_html_tags_informative: Området må ikke indeholde HTML
+            too_long_informative: Navnet på området er for langt
+            contains_restricted_characters_informative: Området må ikke indeholde
+              tegn, der ikke er tilladt
+            unknown_for_address_instructional: Området er muligvis forkert
+            too_long_instructional: Navnet på området er for langt (højst %{limit}
+              tegn)
+            unknown_for_city_instructional: Angiv et gyldigt område for %{city}
+            unknown_for_city_informative: Området er ikke gyldigt for %{city}
+          warnings:
+            contains_too_many_words: Området bør angives med færre end %{word_count}
+              ord

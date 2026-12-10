@@ -48,3 +48,43 @@ eu:
           warnings:
             contains_too_many_words: Eremuak %{word_count} hitz baino gutxiago izatea
               gomendatzen da
+        district:
+          label:
+            optional: Eremua (aukerakoa)
+            default: Eremua
+          errors:
+            contains_too_many_words_informative: Eremuak %{word_count} hitz baino
+              gutxiago izan behar ditu.
+            contains_html_tags_instructional: Eremuak ezin du HTMLrik izan.
+            contains_email_instructional: Eremuak ezin du helbide elektronikorik izan.
+            contains_url_informative: Eremuak ezin du URLrik izan.
+            contains_emojis_instructional: Eremuak ezin du emojirik izan.
+            contains_email_informative: Eremuak ezin du helbide elektronikorik izan.
+            contains_mathematical_symbols_instructional: Eremuak ezin du ikur matematikorik
+              izan.
+            contains_mathematical_symbols_informative: Eremuak ezin du ikur matematikorik
+              izan.
+            blank_informative: Eremua falta da.
+            unknown_for_address_informative: Baliteke eremua okerra izatea.
+            contains_too_many_words_instructional: Eremuak %{word_count} hitz baino
+              gutxiago izan behar ditu.
+            contains_emojis_informative: Eremuak ezin du emojirik izan.
+            unknown_for_zip_informative: Eremua ez da baliozkoa %{zip} posta-koderako.
+            contains_url_instructional: Eremuak ezin du URLrik izan.
+            contains_restricted_characters_instructional: Eremuak letrak, zenbakiak,
+              tokiko karaktereak eta karaktere bereziak soilik izan ditzake.
+            blank_instructional: Sartu eremu bat.
+            unknown_for_zip_instructional: Sartu %{zip} posta-koderako baliozko eremu
+              bat.
+            contains_html_tags_informative: Eremuak ezin du HTMLrik izan.
+            too_long_informative: Eremua luzeegia da.
+            contains_restricted_characters_informative: Eremuak ezin du karaktere
+              debekaturik izan.
+            unknown_for_address_instructional: Baliteke eremua okerra izatea.
+            too_long_instructional: Eremua luzeegia da (gehienez %{limit} karaktere).
+            unknown_for_city_instructional: Sartu %{city} hirirako baliozko eremu
+              bat.
+            unknown_for_city_informative: Eremua ez da baliozkoa %{city} hirirako.
+          warnings:
+            contains_too_many_words: Eremuak %{word_count} hitz baino gutxiago izatea
+              gomendatzen da.

@@ -61,3 +61,44 @@ es:
           warnings:
             contains_too_many_words: Se recomienda que la subdivisión tenga menos
               de %{word_count} palabras.
+        district:
+          label:
+            optional: Zona (opcional)
+            default: Zona
+          errors:
+            contains_too_many_words_informative: La zona debe tener menos de %{word_count}
+              palabras
+            contains_html_tags_instructional: La zona no puede contener HTML
+            contains_email_instructional: La zona no puede contener una dirección
+              de correo electrónico
+            contains_url_informative: La zona no puede contener una URL
+            contains_emojis_instructional: La zona no puede contener emojis
+            contains_email_informative: La zona no puede contener una dirección de
+              correo electrónico
+            contains_mathematical_symbols_instructional: La zona no puede contener
+              símbolos matemáticos
+            contains_mathematical_symbols_informative: La zona no puede contener símbolos
+              matemáticos
+            blank_informative: Falta la zona
+            unknown_for_address_informative: La zona podría ser incorrecta
+            contains_too_many_words_instructional: La zona debe tener menos de %{word_count}
+              palabras
+            contains_emojis_informative: La zona no puede contener emojis
+            unknown_for_zip_informative: La zona no es válida para %{zip}
+            contains_url_instructional: La zona no puede contener una URL
+            contains_restricted_characters_instructional: La zona solo puede contener
+              letras, números y caracteres locales y especiales
+            blank_instructional: Ingresa una zona
+            unknown_for_zip_instructional: Ingresa una zona válida para %{zip}
+            contains_html_tags_informative: La zona no puede contener HTML
+            too_long_informative: El nombre de la zona es demasiado largo
+            contains_restricted_characters_informative: La zona no puede contener
+              caracteres no permitidos
+            unknown_for_address_instructional: La zona podría ser incorrecta
+            too_long_instructional: 'El nombre de la zona es demasiado largo (máximo:
+              %{limit} caracteres)'
+            unknown_for_city_instructional: Ingresa una zona válida para %{city}
+            unknown_for_city_informative: La zona no es válida para %{city}
+          warnings:
+            contains_too_many_words: Se recomienda que la zona tenga menos de %{word_count}
+              palabras
