@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- Fix month and weekday names that omitted inherited CLDR entries for some locales. Missing calendar data now raises a specific error instead of returning a degraded translation. [#732](https://github.com/Shopify/worldwide/pull/732)
 - `Region#valid_zip?` runs 1.8 to 2.6 times faster, and `Address#errors` and `Address#normalize` 1.4 to 1.7 times faster: each postal code regex is compiled once instead of on every call, and finding the zone of a postal code no longer builds a hash of every zone. [#721](https://github.com/Shopify/worldwide/pull/721)
 - `Address#format` allocates about three times fewer objects and `Address#single_line` about half as many; both run 1.4 to 2.3 times faster. A field value that contains a placeholder such as `{zip}` now stays as written; before, another field's value could replace it. [#722](https://github.com/Shopify/worldwide/pull/722)
 - `Address#format` and `Address#single_line` keep `〒` and `様` in field values and additional lines. They still drop the marks of the Japanese format when the zip or last name is blank or excluded, but before they also deleted them from every value, so a company named `様式会社` became `式会社`. [#726](https://github.com/Shopify/worldwide/pull/726)
