@@ -49,3 +49,41 @@ ms:
           warnings:
             contains_too_many_words: Kawasan disyorkan untuk mengandungi kurang daripada
               %{word_count} perkataan
+        district:
+          label:
+            optional: Kawasan (pilihan)
+            default: Kawasan
+          errors:
+            contains_too_many_words_informative: Kawasan mesti mengandungi kurang
+              daripada %{word_count} perkataan
+            contains_html_tags_instructional: Kawasan tidak boleh mengandungi HTML
+            contains_email_instructional: Kawasan tidak boleh mengandungi alamat e-mel
+            contains_url_informative: Kawasan tidak boleh mengandungi URL
+            contains_emojis_instructional: Kawasan tidak boleh mengandungi emoji
+            contains_email_informative: Kawasan tidak boleh mengandungi alamat e-mel
+            contains_mathematical_symbols_instructional: Kawasan tidak boleh mengandungi
+              simbol matematik
+            contains_mathematical_symbols_informative: Kawasan tidak boleh mengandungi
+              simbol matematik
+            blank_informative: Kawasan belum diisi
+            unknown_for_address_informative: Kawasan berkemungkinan tidak betul
+            contains_too_many_words_instructional: Kawasan mesti mengandungi kurang
+              daripada %{word_count} perkataan
+            contains_emojis_informative: Kawasan tidak boleh mengandungi emoji
+            unknown_for_zip_informative: Kawasan tidak sah untuk %{zip}
+            contains_url_instructional: Kawasan tidak boleh mengandungi URL
+            contains_restricted_characters_instructional: Kawasan hanya boleh mengandungi
+              huruf, nombor, aksara tempatan dan aksara khas
+            blank_instructional: Masukkan kawasan
+            unknown_for_zip_instructional: Masukkan kawasan yang sah untuk %{zip}
+            contains_html_tags_informative: Kawasan tidak boleh mengandungi HTML
+            too_long_informative: Kawasan terlalu panjang
+            contains_restricted_characters_informative: Kawasan tidak boleh mengandungi
+              aksara yang tidak dibenarkan
+            unknown_for_address_instructional: Kawasan berkemungkinan tidak betul
+            too_long_instructional: Kawasan terlalu panjang (maksimum %{limit} aksara)
+            unknown_for_city_instructional: Masukkan kawasan yang sah untuk %{city}
+            unknown_for_city_informative: Kawasan tidak sah untuk %{city}
+          warnings:
+            contains_too_many_words: Kawasan sebaik-baiknya mengandungi kurang daripada
+              %{word_count} perkataan

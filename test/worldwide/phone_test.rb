@@ -100,7 +100,7 @@ module Worldwide
     end
 
     test "valid numbers with extensions" do
-      # rubocop:disable Metrics/ParameterLists
+      # rubocop:disable-next Metrics/ParameterLists
       [
         [:ca, "613-356-6900x123", "(613) 356-6900", "+16133566900", "+1 613-356-6900", "CA", "123"], # IBM Ottawa
         [:de, "+493022732152 ext. 5678", "030 22732152", "+493022732152", "+49 30 22732152", "DE", "5678"], # Reichstag
@@ -111,11 +111,10 @@ module Worldwide
 
         assert_equal extension, phone.extension
       end
-      # rubocop:enable Metrics/ParameterLists
     end
 
     test "correct country prefix" do
-      # rubocop:disable Metrics/ParameterLists
+      # rubocop:disable-next Metrics/ParameterLists
       [
         [:ca, "613-356-6900", "(613) 356-6900", "+16133566900", "+1 613-356-6900", "CA", "1"], # IBM Ottawa
 
@@ -125,12 +124,11 @@ module Worldwide
 
         assert_equal prefix, phone.country_prefix
       end
-      # rubocop:enable Metrics/ParameterLists
     end
 
     private
 
-    # rubocop:disable Metrics/ParameterLists
+    # rubocop:disable-next Metrics/ParameterLists
     def validate_phone(phone, input_number, expected_domestic, expected_e164, expected_international, expected_country)
       assert_equal(true, phone.valid?, "number validity check input_number #{input_number.inspect}")
       assert_equal(expected_domestic, phone.domestic, "domestic check input_number #{input_number.inspect}")
@@ -138,6 +136,5 @@ module Worldwide
       assert_equal(expected_international, phone.international, "international input_number #{input_number.inspect}")
       assert_equal(expected_country, phone.country_code, "country code check input_number #{input_number.inspect}")
     end
-    # rubocop:enable Metrics/ParameterLists
   end
 end

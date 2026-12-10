@@ -31,6 +31,16 @@ Or install it yourself as:
 
     $ gem install worldwide
 
+Phone parsing, and the address normalization and validation that use it, need [phonelib](https://github.com/daddyz/phonelib), which `worldwide` doesn't install for you since 4.0.0. If you use `Worldwide::Phone`, `Worldwide::Address#normalize`, `#errors`, `#valid?` or `Worldwide::AddressValidator`, also add:
+
+```ruby
+gem "phonelib", "~> 0.8"
+```
+
+Without it, those calls raise a `LoadError` that says what to add. Everything else, including address formatting, works without phonelib. See [Phone Validations](#phone-validations).
+
+For JavaScript and TypeScript, the [`@shopify/worldwide`](https://www.npmjs.com/package/@shopify/worldwide) npm package covers joining and splitting extended address fields only (see its [README](https://github.com/Shopify/worldwide/blob/main/lang/typescript/README.md)).
+
 ### Usage  <!-- omit in toc -->
 
 `worldwide` depends on `ruby-i18n` being configured in a particular way.
@@ -424,7 +434,7 @@ $ address.split_address2
 
 The additional address fields that are part of each country's extended address format and their concatenation rules are defined in the country YAML files. For example:
 ```ruby
-# data/region/BR.yml
+# data/regions/BR.yml
 additional_address_fields:
   - name: streetName
     required: true
@@ -649,7 +659,7 @@ This implementation will provide you a localized timezone that you can use with 
       label: t('shop_identity.views.admin.settings.general.timezone_label') %>
 ```
 
-`Worldwide::TimeZone.all` includes the Rails time zones and separate entries for Vancouver, Whitehorse, Edmonton, and Winnipeg.
+`Worldwide::TimeZone.all` includes the Rails time zones and separate entries for Vancouver, Whitehorse, Edmonton, Inuvik, and Winnipeg.
 The Canadian entries use permanent offsets and province or territory labels.
 Passing the saved name through `to_supported` keeps a zone saved under an old tz name, such as `America/Godthab`, selected.
 

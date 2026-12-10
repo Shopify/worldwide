@@ -49,3 +49,43 @@ bg:
           warnings:
             contains_too_many_words: Препоръчително е „Район“ да не съдържа повече
               от %{word_count} думи
+        district:
+          label:
+            optional: Район (незадължително)
+            default: Район
+          errors:
+            contains_too_many_words_informative: Полето „Район“ трябва да съдържа
+              по-малко от %{word_count} думи
+            contains_html_tags_instructional: Полето „Район“ не може да съдържа HTML
+            contains_email_instructional: Полето „Район“ не може да съдържа имейл
+              адрес
+            contains_url_informative: Полето „Район“ не може да съдържа URL
+            contains_emojis_instructional: Полето „Район“ не може да съдържа емоджита
+            contains_email_informative: Полето „Район“ не може да съдържа имейл адрес
+            contains_mathematical_symbols_instructional: Полето „Район“ не може да
+              съдържа математически символи
+            contains_mathematical_symbols_informative: Полето „Район“ не може да съдържа
+              математически символи
+            blank_informative: Не е посочен район
+            unknown_for_address_informative: Районът може да е посочен неправилно
+            contains_too_many_words_instructional: Полето „Район“ трябва да съдържа
+              по-малко от %{word_count} думи
+            contains_emojis_informative: Полето „Район“ не може да съдържа емоджита
+            unknown_for_zip_informative: Районът не е валиден за %{zip}
+            contains_url_instructional: Полето „Район“ не може да съдържа URL
+            contains_restricted_characters_instructional: Полето „Район“ може да съдържа
+              само букви, цифри, знаци от местната писменост и специални знаци
+            blank_instructional: Въведете район
+            unknown_for_zip_instructional: Въведете валиден район за %{zip}
+            contains_html_tags_informative: Полето „Район“ не може да съдържа HTML
+            too_long_informative: Името на района е твърде дълго
+            contains_restricted_characters_informative: Полето „Район“ не може да
+              съдържа недопустими знаци
+            unknown_for_address_instructional: Районът може да е посочен неправилно
+            too_long_instructional: Името на района е твърде дълго (максимум %{limit}
+              знака)
+            unknown_for_city_instructional: Въведете валиден район за %{city}
+            unknown_for_city_informative: Районът не е валиден за %{city}
+          warnings:
+            contains_too_many_words: Препоръчително е полето „Район“ да съдържа по-малко
+              от %{word_count} думи
