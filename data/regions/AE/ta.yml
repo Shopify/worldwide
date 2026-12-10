@@ -48,3 +48,46 @@ ta:
           warnings:
             contains_too_many_words: பகுதியில் %{word_count} வார்த்தைகளுக்கும் குறைவாக
               இருக்கப் பரிந்துரைக்கப்படுகிறது
+        district:
+          label:
+            optional: பகுதி (விருப்பத்தேர்வு)
+            default: பகுதி
+          errors:
+            contains_too_many_words_informative: பகுதியின் பெயரில் %{word_count}-க்கும்
+              குறைவான சொற்கள் இருக்க வேண்டும்
+            contains_html_tags_instructional: பகுதியின் பெயரில் HTML இருக்கக்கூடாது
+            contains_email_instructional: பகுதியின் பெயரில் மின்னஞ்சல் முகவரி இருக்கக்கூடாது
+            contains_url_informative: பகுதியின் பெயரில் URL இருக்கக்கூடாது
+            contains_emojis_instructional: பகுதியின் பெயரில் எமோஜிகள் இருக்கக்கூடாது
+            contains_email_informative: பகுதியின் பெயரில் மின்னஞ்சல் முகவரி இருக்கக்கூடாது
+            contains_mathematical_symbols_instructional: பகுதியின் பெயரில் கணிதக்
+              குறியீடுகள் இருக்கக்கூடாது
+            contains_mathematical_symbols_informative: பகுதியின் பெயரில் கணிதக் குறியீடுகள்
+              இருக்கக்கூடாது
+            blank_informative: பகுதியின் பெயர் உள்ளிடப்படவில்லை
+            unknown_for_address_informative: பகுதியின் பெயர் தவறாக இருக்கலாம்
+            contains_too_many_words_instructional: பகுதியின் பெயரில் %{word_count}-க்கும்
+              குறைவான சொற்கள் இருக்க வேண்டும்
+            contains_emojis_informative: பகுதியின் பெயரில் எமோஜிகள் இருக்கக்கூடாது
+            unknown_for_zip_informative: இந்தப் பகுதி %{zip} அஞ்சல் குறியீட்டிற்குப்
+              பொருந்தாது
+            contains_url_instructional: பகுதியின் பெயரில் URL இருக்கக்கூடாது
+            contains_restricted_characters_instructional: பகுதியின் பெயரில் எழுத்துகள்,
+              எண்கள், உள்ளூர் மொழி எழுத்துகள் மற்றும் சிறப்புக் குறியீடுகள் மட்டுமே
+              இருக்கலாம்
+            blank_instructional: பகுதியின் பெயரை உள்ளிடவும்
+            unknown_for_zip_instructional: "%{zip} அஞ்சல் குறியீட்டிற்குப் பொருந்தும்
+              பகுதியை உள்ளிடவும்"
+            contains_html_tags_informative: பகுதியின் பெயரில் HTML இருக்கக்கூடாது
+            too_long_informative: பகுதியின் பெயர் மிக நீளமாக உள்ளது
+            contains_restricted_characters_informative: பகுதியின் பெயரில் அனுமதிக்கப்படாத
+              எழுத்துகள் இருக்கக்கூடாது
+            unknown_for_address_instructional: பகுதியின் பெயர் தவறாக இருக்கலாம்
+            too_long_instructional: பகுதியின் பெயர் மிக நீளமாக உள்ளது (அதிகபட்சம்
+              %{limit} எழுத்துகள்)
+            unknown_for_city_instructional: "%{city} நகரத்திற்குப் பொருந்தும் பகுதியை
+              உள்ளிடவும்"
+            unknown_for_city_informative: இந்தப் பகுதி %{city} நகரத்திற்குப் பொருந்தாது
+          warnings:
+            contains_too_many_words: பகுதியின் பெயரில் %{word_count}-க்கும் குறைவான
+              சொற்கள் இருப்பது பரிந்துரைக்கப்படுகிறது

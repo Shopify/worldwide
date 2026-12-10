@@ -52,3 +52,43 @@ sl:
           warnings:
             contains_too_many_words: Ime območja naj ne vsebuje več kot %{word_count}
               besed
+        district:
+          label:
+            optional: Območje (neobvezno)
+            default: Območje
+          errors:
+            contains_too_many_words_informative: Ime območja mora vsebovati manj kot
+              %{word_count} besed
+            contains_html_tags_instructional: Ime območja ne sme vsebovati kode HTML
+            contains_email_instructional: Ime območja ne sme vsebovati e-poštnega
+              naslova
+            contains_url_informative: Ime območja ne sme vsebovati URL-naslova
+            contains_emojis_instructional: Ime območja ne sme vsebovati emodžijev
+            contains_email_informative: Ime območja ne sme vsebovati e-poštnega naslova
+            contains_mathematical_symbols_instructional: Ime območja ne sme vsebovati
+              matematičnih simbolov
+            contains_mathematical_symbols_informative: Ime območja ne sme vsebovati
+              matematičnih simbolov
+            blank_informative: Območje ni navedeno
+            unknown_for_address_informative: Območje morda ni pravilno
+            contains_too_many_words_instructional: Ime območja mora vsebovati manj
+              kot %{word_count} besed
+            contains_emojis_informative: Ime območja ne sme vsebovati emodžijev
+            unknown_for_zip_informative: Območje ni veljavno za poštno številko %{zip}
+            contains_url_instructional: Ime območja ne sme vsebovati URL-naslova
+            contains_restricted_characters_instructional: Ime območja lahko vsebuje
+              le črke, številke, znake lokalne pisave in posebne znake
+            blank_instructional: Vnesite območje
+            unknown_for_zip_instructional: Vnesite veljavno območje za poštno številko
+              %{zip}
+            contains_html_tags_informative: Ime območja ne sme vsebovati kode HTML
+            too_long_informative: Ime območja je predolgo
+            contains_restricted_characters_informative: Ime območja ne sme vsebovati
+              nedovoljenih znakov
+            unknown_for_address_instructional: Območje morda ni pravilno
+            too_long_instructional: Ime območja je predolgo (največ %{limit} znakov)
+            unknown_for_city_instructional: Vnesite veljavno območje za kraj %{city}
+            unknown_for_city_informative: Območje ni veljavno za kraj %{city}
+          warnings:
+            contains_too_many_words: Priporočljivo je, da ime območja vsebuje manj
+              kot %{word_count} besed

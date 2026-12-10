@@ -30,7 +30,9 @@ group :development, :test do
 end
 
 group :test do
-  gem "minitest", "~> 5.27"
+  gem "minitest", "~> 6.1"
+  gem "minitest-mock"
   gem "minitest-reporters"
   gem "mocha"
+  gem "phonelib", "~> 0.11"
 end

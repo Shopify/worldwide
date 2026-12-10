@@ -1,6 +1,15 @@
 # Worldwide - Typescript
 
-Utilities for parsing and formatting address fields
+Joins and splits extended address fields, such as the street name and number
+in Brazil, the way each country's region yaml describes. This package covers
+only those concatenate and split functions; address validation, formatting and
+region data are in the Ruby gem.
+
+```sh
+npm install @shopify/worldwide
+# or
+pnpm add @shopify/worldwide
+```
 
 ## Usage
 
@@ -12,7 +21,7 @@ object with the country code and extended fields as defined in the region yaml.
 For example, the Brazil yaml defines the format as follows:
 
 ```yaml
-# data/region/BR.yml
+# data/regions/BR.yml
 combined_address_format:
   address1:
     - key: streetName
@@ -28,6 +37,8 @@ To generate a correctly formatted `address1` string for Brazil, include
 `streetName` and `streetNumber` in the address object.
 
 ```ts
+import {concatenateAddress1} from '@shopify/worldwide';
+
 concatenateAddress1({
   countryCode: 'BR',
   streetName: 'Av. Paulista',
@@ -65,7 +76,7 @@ concatenateAddress2({
 }); // returns 'Apt 2'
 ```
 
-### Parsing a concatentated address string
+### Parsing a concatenated address string
 
 To parse a concatenated address string use the split functions which return a
 partial Address object including any address fields we are able to match given
@@ -75,6 +86,8 @@ Using our Brazil example, we can pass the concatenated string into our split
 function for address1:
 
 ```ts
+import {splitAddress1} from '@shopify/worldwide';
+
 splitAddress1('BR', 'Av. Paulista, \u20601578'); // returns { streetName: 'Av. Paulista', streetNumber: '1578' }
 ```
 
@@ -100,7 +113,7 @@ splitAddress2('US', 'Apt 2'); // returns null
 You'll need [node](https://nodejs.org/en) and [pnpm](https://pnpm.io/installation) installed. We use pnpm for dependency management. First make sure both are installed.
 
 ```sh
-node -v # ex: v20.13.1, Should be version 20 (or highter LTS)
+node -v # ex: v24.11.1, Should be version 24 (or a higher LTS), the version CI uses
 pnpm -v # ex: 9.1.3, Should be version 9
 ```
 
@@ -162,6 +175,6 @@ See [changeset's docs](https://github.com/changesets/changesets/blob/main/docs/i
 
 ### Releasing a new version
 
-Changesets will handle combining unreleased changesets on the `main` branch into a new version following [semver](https://semver.org/) in a GH Action workflow into a [corresponding PR](https://github.com/Shopify/worldwide/pulls?q=is%3Apr+is%3Aopen+%22Version+Packages%22). Merging that PR into `main` will release the new version to NPM.
+Changesets will handle combining unreleased changesets on the `main` branch into a new version following [semver](https://semver.org/) in a GH Action workflow into a [corresponding PR](https://github.com/Shopify/worldwide/pulls?q=is%3Apr+%22Version+NPM+Package%22) titled "Version NPM Package". Merging that PR into `main` will release the new version to NPM.
 
-See [#244](https://github.com/Shopify/worldwide/pull/244) for an example.
+See [#614](https://github.com/Shopify/worldwide/pull/614) for an example.

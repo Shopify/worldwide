@@ -52,3 +52,43 @@ hi:
           warnings:
             contains_too_many_words: इस बात का सुझाव दिया जाता है कि क्षेत्र के नाम
               में %{word_count} से कम शब्द होने चाहिए
+        district:
+          label:
+            optional: इलाका (वैकल्पिक)
+            default: इलाका
+          errors:
+            contains_too_many_words_informative: इलाके के नाम में %{word_count} से
+              कम शब्द होने चाहिए
+            contains_html_tags_instructional: इलाके के नाम में HTML नहीं हो सकता
+            contains_email_instructional: इलाके के नाम में ईमेल पता नहीं हो सकता
+            contains_url_informative: इलाके के नाम में URL नहीं हो सकता
+            contains_emojis_instructional: इलाके के नाम में इमोजी नहीं हो सकते
+            contains_email_informative: इलाके के नाम में ईमेल पता नहीं हो सकता
+            contains_mathematical_symbols_instructional: इलाके के नाम में गणितीय चिह्न
+              नहीं हो सकते
+            contains_mathematical_symbols_informative: इलाके के नाम में गणितीय चिह्न
+              नहीं हो सकते
+            blank_informative: इलाके का नाम दर्ज नहीं है
+            unknown_for_address_informative: इलाके का नाम गलत हो सकता है
+            contains_too_many_words_instructional: इलाके के नाम में %{word_count}
+              से कम शब्द होने चाहिए
+            contains_emojis_informative: इलाके के नाम में इमोजी नहीं हो सकते
+            unknown_for_zip_informative: इलाके का नाम %{zip} के लिए मान्य नहीं है
+            contains_url_instructional: इलाके के नाम में URL नहीं हो सकता
+            contains_restricted_characters_instructional: इलाके के नाम में सिर्फ़
+              अक्षर, अंक, स्थानीय भाषा के अक्षर और विशेष कैरेक्टर हो सकते हैं
+            blank_instructional: इलाके का नाम दर्ज करें
+            unknown_for_zip_instructional: "%{zip} के लिए मान्य इलाके का नाम दर्ज
+              करें"
+            contains_html_tags_informative: इलाके के नाम में HTML नहीं हो सकता
+            too_long_informative: इलाके का नाम बहुत लंबा है
+            contains_restricted_characters_informative: इलाके के नाम में प्रतिबंधित
+              कैरेक्टर नहीं हो सकते
+            unknown_for_address_instructional: इलाके का नाम गलत हो सकता है
+            too_long_instructional: इलाके का नाम बहुत लंबा है (अधिकतम %{limit} कैरेक्टर)
+            unknown_for_city_instructional: "%{city} के लिए मान्य इलाके का नाम दर्ज
+              करें"
+            unknown_for_city_informative: इलाके का नाम %{city} के लिए मान्य नहीं है
+          warnings:
+            contains_too_many_words: इलाके के नाम में %{word_count} से कम शब्द रखने
+              की सलाह दी जाती है
