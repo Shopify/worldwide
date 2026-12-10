@@ -822,6 +822,8 @@ module Worldwide
     # @param value [String] for the postal code
     # @return [Boolean]
     def passes_country_zip_regexp?(value:, partial_match: false)
+      return false if value.match?(/[\r\n]/)
+
       if province?
         return associated_country.send(:passes_country_zip_regexp?, value: value, partial_match: partial_match)
       end
@@ -882,6 +884,7 @@ module Worldwide
     def zone_by_normalized_zip(normalized, allow_partial_zip: false)
       return if Worldwide::Util.blank?(zones)
       return if Worldwide::Util.blank?(normalized)
+      return if normalized.match?(/[\r\n]/)
       return unless allow_partial_zip || passes_country_zip_regexp?(value: normalized)
 
       stripped = Zip.strip_optional_country_prefix(country_code: iso_code, zip: normalized)

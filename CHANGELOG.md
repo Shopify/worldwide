@@ -27,9 +27,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
-- `Address#single_line` no longer repeats a Brazilian address when the excluded fields leave its address or zip line first; before, `excluded_fields: [:first_name, :last_name, :company]` printed an address with both address lines filled twice. [#724](https://github.com/Shopify/worldwide/pull/724)
 - `Region#valid_zip?` runs 1.8 to 2.6 times faster, and `Address#errors` and `Address#normalize` 1.4 to 1.7 times faster: each postal code regex is compiled once instead of on every call, and finding the zone of a postal code no longer builds a hash of every zone. [#721](https://github.com/Shopify/worldwide/pull/721)
 - `Address#format` allocates about three times fewer objects and `Address#single_line` about half as many; both run 1.4 to 2.3 times faster. A field value that contains a placeholder such as `{zip}` now stays as written; before, another field's value could replace it. [#722](https://github.com/Shopify/worldwide/pull/722)
+- `Address#format` and `Address#single_line` keep `〒` and `様` in field values and additional lines. They still drop the marks of the Japanese format when the zip or last name is blank or excluded, but before they also deleted them from every value, so a company named `様式会社` became `式会社`. [#726](https://github.com/Shopify/worldwide/pull/726)
+- `Address#single_line` no longer repeats a Brazilian address when the excluded fields leave its address or zip line first; before, `excluded_fields: [:first_name, :last_name, :company]` printed an address with both address lines filled twice. [#724](https://github.com/Shopify/worldwide/pull/724)
+- Postal codes with internal line breaks are preserved and rejected by validation, country suggestions, and zone lookup; leading and trailing line breaks are trimmed during normalization. [#730](https://github.com/Shopify/worldwide/pull/730)
 
 ---
 
@@ -54,7 +56,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Correct the time zones for Nunavut postal codes in Kitikmeot, Kivalliq, Resolute and Arctic Bay. [#685](https://github.com/Shopify/worldwide/pull/685)
 - `Zip.normalize` keeps the hyphen of Moldova (MD) postal codes. `MD-2025`, `MD2025`, `MD 2025`, `md-2025`, `2025MD` and `2025-MD` all become `MD-2025`; before, every form except `2025MD` became `MD2025`. A bare `2025` stays `2025`. [#694](https://github.com/Shopify/worldwide/pull/694)
-- `Address#format` and `Address#single_line` keep `〒` and `様` in field values and additional lines. They still drop the marks of the Japanese format when the zip or last name is blank or excluded, but before they also deleted them from every value, so a company named `様式会社` became `式会社`. [#726](https://github.com/Shopify/worldwide/pull/726)
 - Switzerland's and Liechtenstein's `tax_rate` is 0.081, their standard VAT rate since 2024-01-01; both were 0.077. [#723](https://github.com/Shopify/worldwide/pull/723)
 - Estonia's `tax_rate` is 0.24 (standard VAT rate since 2025-07-01) and Slovakia's 0.23 (since 2025-01-01); both were 0.2. [#710](https://github.com/Shopify/worldwide/pull/710)
 - Strings, arrays and hashes that regions read from `data/regions/*.yml` and `data/country_codes.yml` are now frozen, and equal strings are shared between regions. This also applies to what `Zip.normalize` returns for single-postcode countries and to the codes `Address#normalize` sets. `dup` a value before modifying it in place. [#716](https://github.com/Shopify/worldwide/pull/716)

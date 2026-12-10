@@ -52,6 +52,9 @@ module Worldwide
     def find_country(country_code: nil, zip:, min_confidence: 0)
       return unless Util.present?(zip)
 
+      zip = zip.gsub(/\A[\r\n]+|[\r\n]+\z/, "") if zip.is_a?(String)
+      return if zip.match?(/[\r\n]/)
+
       country = Worldwide.region(code: country_code) unless Util.blank?(country_code)
       return country if country&.valid_zip?(zip)
 
@@ -85,6 +88,10 @@ module Worldwide
     # @return [String] The postal code with spaces inserted/removed and other formatting fixes applied.
     def normalize(country_code:, zip:, allow_autofill: true, strip_extraneous_characters: false)
       input = zip # preserve the original zip, in case we need to fall back to it
+      if zip.is_a?(String)
+        zip = zip.gsub(/\A[\r\n]+|[\r\n]+\z/, "")
+        return input if zip.match?(/[\r\n]/)
+      end
 
       return input if Util.blank?(country_code)
 
@@ -159,8 +166,11 @@ module Worldwide
       @split_code_countries ||= Set.new(GB_STYLE_ZIP_COUNTRIES).add("CA").add("IE")
 
       return zip unless @split_code_countries.include?(country_code.to_s.upcase)
+      return zip if zip.nil?
 
       normalized_input = normalize(country_code: country_code, zip: zip).upcase
+      return zip if normalized_input.match?(/[\r\n]/)
+
       normalized_country_code = country_code.to_s.upcase
 
       if Worldwide.region(code: country_code).valid_zip?(normalized_input)
