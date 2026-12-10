@@ -57,3 +57,44 @@ lt:
           warnings:
             contains_too_many_words: Patartina, kad srities pavadinimą sudarytų mažiau
               nei %{word_count} žodžiai (-ių, -is)
+        district:
+          label:
+            optional: Rajonas (neprivaloma)
+            default: Rajonas
+          errors:
+            contains_too_many_words_informative: Rajono pavadinimą turi sudaryti mažiau
+              nei %{word_count} žodžių.
+            contains_html_tags_instructional: Rajono pavadinime negali būti HTML kodo.
+            contains_email_instructional: Rajono pavadinime negali būti el. pašto
+              adreso.
+            contains_url_informative: Rajono pavadinime negali būti URL.
+            contains_emojis_instructional: Rajono pavadinime negali būti jaustukų.
+            contains_email_informative: Rajono pavadinime negali būti el. pašto adreso.
+            contains_mathematical_symbols_instructional: Rajono pavadinime negali
+              būti matematinių simbolių.
+            contains_mathematical_symbols_informative: Rajono pavadinime negali būti
+              matematinių simbolių.
+            blank_informative: Nenurodytas rajonas.
+            unknown_for_address_informative: Rajonas gali būti nurodytas neteisingai.
+            contains_too_many_words_instructional: Rajono pavadinimą turi sudaryti
+              mažiau nei %{word_count} žodžių.
+            contains_emojis_informative: Rajono pavadinime negali būti jaustukų.
+            unknown_for_zip_informative: Rajonas neatitinka pašto kodo %{zip}.
+            contains_url_instructional: Rajono pavadinime negali būti URL.
+            contains_restricted_characters_instructional: Rajono pavadinimą gali sudaryti
+              tik raidės, skaičiai, vietiniai rašmenys ir specialieji simboliai.
+            blank_instructional: Įveskite rajoną.
+            unknown_for_zip_instructional: Įveskite rajoną, atitinkantį pašto kodą
+              %{zip}.
+            contains_html_tags_informative: Rajono pavadinime negali būti HTML kodo.
+            too_long_informative: Rajono pavadinimas per ilgas.
+            contains_restricted_characters_informative: Rajono pavadinime negali būti
+              neleidžiamų simbolių.
+            unknown_for_address_instructional: Rajonas gali būti nurodytas neteisingai.
+            too_long_instructional: Rajono pavadinimas per ilgas (ne daugiau kaip
+              %{limit} simbolių).
+            unknown_for_city_instructional: Įveskite tinkamą miesto „%{city}“ rajoną.
+            unknown_for_city_informative: Rajonas netinka miestui „%{city}“.
+          warnings:
+            contains_too_many_words: Rekomenduojama, kad rajono pavadinimą sudarytų
+              mažiau nei %{word_count} žodžių.

@@ -41,3 +41,34 @@ zh-TW:
             contains_email_informative: 地區不得包含電子郵件地址
           warnings:
             contains_too_many_words: 建議區域少於 %{word_count} 個字
+        district:
+          label:
+            optional: 區域 (選填)
+            default: 區域
+          errors:
+            contains_too_many_words_informative: 區域名稱必須少於 %{word_count} 個字詞
+            contains_html_tags_instructional: 區域不得包含 HTML
+            contains_email_instructional: 區域不得包含電子郵件地址
+            contains_url_informative: 區域不得包含網址
+            contains_emojis_instructional: 區域不得包含表情符號
+            contains_email_informative: 區域不得包含電子郵件地址
+            contains_mathematical_symbols_instructional: 區域不得包含數學符號
+            contains_mathematical_symbols_informative: 區域不得包含數學符號
+            blank_informative: 未填寫區域
+            unknown_for_address_informative: 區域可能有誤
+            contains_too_many_words_instructional: 區域名稱必須少於 %{word_count} 個字詞
+            contains_emojis_informative: 區域不得包含表情符號
+            unknown_for_zip_informative: 區域與郵遞區號 %{zip} 不符
+            contains_url_instructional: 區域不得包含網址
+            contains_restricted_characters_instructional: 區域只能包含字母、數字、當地語言字元及特殊字元
+            blank_instructional: 請輸入區域
+            unknown_for_zip_instructional: 請輸入與郵遞區號 %{zip} 相符的區域
+            contains_html_tags_informative: 區域不得包含 HTML
+            too_long_informative: 區域名稱過長
+            contains_restricted_characters_informative: 區域不得包含不允許使用的字元
+            unknown_for_address_instructional: 區域可能有誤
+            too_long_instructional: 區域名稱過長 (最多 %{limit} 個字元)
+            unknown_for_city_instructional: 請輸入與 %{city} 相符的區域
+            unknown_for_city_informative: 區域與 %{city} 不符
+          warnings:
+            contains_too_many_words: 建議區域名稱少於 %{word_count} 個字詞

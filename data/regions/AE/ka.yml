@@ -49,3 +49,49 @@ ka:
           warnings:
             contains_too_many_words: რეკომენდებულია ტერიტორია შეიცავდეს %{word_count}-ზე
               ნაკლებ სიტყვას
+        district:
+          label:
+            optional: უბანი (არასავალდებულო)
+            default: უბანი
+          errors:
+            contains_too_many_words_informative: უბნის დასახელება %{word_count} სიტყვაზე
+              ნაკლებს უნდა შეიცავდეს.
+            contains_html_tags_instructional: უბნის დასახელება არ უნდა შეიცავდეს HTML
+              კოდს.
+            contains_email_instructional: უბნის დასახელება არ უნდა შეიცავდეს ელფოსტის
+              მისამართს.
+            contains_url_informative: უბნის დასახელება არ უნდა შეიცავდეს URL-ს.
+            contains_emojis_instructional: უბნის დასახელება არ უნდა შეიცავდეს ემოჯიებს.
+            contains_email_informative: უბნის დასახელება არ უნდა შეიცავდეს ელფოსტის
+              მისამართს.
+            contains_mathematical_symbols_instructional: უბნის დასახელება არ უნდა
+              შეიცავდეს მათემატიკურ სიმბოლოებს.
+            contains_mathematical_symbols_informative: უბნის დასახელება არ უნდა შეიცავდეს
+              მათემატიკურ სიმბოლოებს.
+            blank_informative: უბანი არ არის მითითებული.
+            unknown_for_address_informative: უბანი შესაძლოა არასწორად იყოს მითითებული.
+            contains_too_many_words_instructional: უბნის დასახელება %{word_count}
+              სიტყვაზე ნაკლებს უნდა შეიცავდეს.
+            contains_emojis_informative: უბნის დასახელება არ უნდა შეიცავდეს ემოჯიებს.
+            unknown_for_zip_informative: უბანი არ შეესაბამება საფოსტო ინდექსს %{zip}.
+            contains_url_instructional: უბნის დასახელება არ უნდა შეიცავდეს URL-ს.
+            contains_restricted_characters_instructional: უბნის დასახელება შეიძლება
+              შეიცავდეს მხოლოდ ასოებს, ციფრებს, ადგილობრივი დამწერლობის სიმბოლოებსა
+              და სპეციალურ სიმბოლოებს.
+            blank_instructional: შეიყვანე უბანი.
+            unknown_for_zip_instructional: შეიყვანე %{zip} საფოსტო ინდექსის შესაბამისი
+              უბანი.
+            contains_html_tags_informative: უბნის დასახელება არ უნდა შეიცავდეს HTML
+              კოდს.
+            too_long_informative: უბნის დასახელება ზედმეტად გრძელია.
+            contains_restricted_characters_informative: უბნის დასახელება არ უნდა შეიცავდეს
+              აკრძალულ სიმბოლოებს.
+            unknown_for_address_instructional: უბანი შესაძლოა არასწორად იყოს მითითებული.
+            too_long_instructional: უბნის დასახელება ზედმეტად გრძელია (მაქსიმუმ %{limit}
+              სიმბოლო).
+            unknown_for_city_instructional: შეიყვანე ქალაქის (%{city}) შესაბამისი
+              უბანი.
+            unknown_for_city_informative: უბანი არ შეესაბამება მითითებულ ქალაქს (%{city}).
+          warnings:
+            contains_too_many_words: სასურველია, უბნის დასახელება %{word_count} სიტყვაზე
+              ნაკლებს შეიცავდეს.

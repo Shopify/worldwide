@@ -49,3 +49,43 @@ tr:
           warnings:
             contains_too_many_words: Alan adında %{word_count} adetten az sözcük olması
               önerilir
+        district:
+          label:
+            optional: Bölge (isteğe bağlı)
+            default: Bölge
+          errors:
+            contains_too_many_words_informative: Bölge adı %{word_count} kelimeden
+              az olmalıdır
+            contains_html_tags_instructional: Bölge adı HTML içeremez
+            contains_email_instructional: Bölge adı e-posta adresi içeremez
+            contains_url_informative: Bölge adı URL içeremez
+            contains_emojis_instructional: Bölge adı emoji içeremez
+            contains_email_informative: Bölge adı e-posta adresi içeremez
+            contains_mathematical_symbols_instructional: Bölge adı matematiksel semboller
+              içeremez
+            contains_mathematical_symbols_informative: Bölge adı matematiksel semboller
+              içeremez
+            blank_informative: Bölge bilgisi eksik
+            unknown_for_address_informative: Bölge yanlış olabilir
+            contains_too_many_words_instructional: Bölge adı %{word_count} kelimeden
+              az olmalıdır
+            contains_emojis_informative: Bölge adı emoji içeremez
+            unknown_for_zip_informative: Bölge %{zip} posta kodu için geçerli değil
+            contains_url_instructional: Bölge adı URL içeremez
+            contains_restricted_characters_instructional: Bölge adı yalnızca harf,
+              rakam, yerel karakter ve özel karakter içerebilir
+            blank_instructional: Bir bölge girin
+            unknown_for_zip_instructional: "%{zip} posta kodu için geçerli bir bölge
+              girin"
+            contains_html_tags_informative: Bölge adı HTML içeremez
+            too_long_informative: Bölge adı çok uzun
+            contains_restricted_characters_informative: Bölge adı izin verilmeyen
+              karakterler içeremez
+            unknown_for_address_instructional: Bölge yanlış olabilir
+            too_long_instructional: Bölge adı çok uzun (en fazla %{limit} karakter
+              olabilir)
+            unknown_for_city_instructional: "%{city} için geçerli bir bölge girin"
+            unknown_for_city_informative: Bölge %{city} için geçerli değil
+          warnings:
+            contains_too_many_words: Bölge adının %{word_count} kelimeden az olması
+              önerilir

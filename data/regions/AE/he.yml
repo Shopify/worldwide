@@ -46,3 +46,40 @@ he:
             contains_email_informative: אזור לא יכול להכיל כתובת דוא״ל
           warnings:
             contains_too_many_words: מומלץ שהאזור יכיל פחות מ-%{word_count} מילים
+        district:
+          label:
+            optional: אזור (לא חובה)
+            default: אזור
+          errors:
+            contains_too_many_words_informative: שם האזור חייב להכיל פחות מ-%{word_count}
+              מילים
+            contains_html_tags_instructional: שם האזור לא יכול להכיל HTML
+            contains_email_instructional: שם האזור לא יכול להכיל כתובת דוא"ל
+            contains_url_informative: שם האזור לא יכול להכיל כתובת URL
+            contains_emojis_instructional: שם האזור לא יכול להכיל אימוג'י
+            contains_email_informative: שם האזור לא יכול להכיל כתובת דוא"ל
+            contains_mathematical_symbols_instructional: שם האזור לא יכול להכיל סמלים
+              מתמטיים
+            contains_mathematical_symbols_informative: שם האזור לא יכול להכיל סמלים
+              מתמטיים
+            blank_informative: לא צוין אזור
+            unknown_for_address_informative: ייתכן ששם האזור שגוי
+            contains_too_many_words_instructional: שם האזור חייב להכיל פחות מ-%{word_count}
+              מילים
+            contains_emojis_informative: שם האזור לא יכול להכיל אימוג'י
+            unknown_for_zip_informative: האזור לא מתאים למיקוד %{zip}
+            contains_url_instructional: שם האזור לא יכול להכיל כתובת URL
+            contains_restricted_characters_instructional: שם האזור יכול להכיל רק אותיות,
+              מספרים, תווים בשפה המקומית ותווים מיוחדים
+            blank_instructional: יש להזין אזור
+            unknown_for_zip_instructional: יש להזין אזור מתאים למיקוד %{zip}
+            contains_html_tags_informative: שם האזור לא יכול להכיל HTML
+            too_long_informative: שם האזור ארוך מדי
+            contains_restricted_characters_informative: שם האזור לא יכול להכיל תווים
+              אסורים
+            unknown_for_address_instructional: ייתכן ששם האזור שגוי
+            too_long_instructional: שם האזור ארוך מדי (מותר להזין עד %{limit} תווים)
+            unknown_for_city_instructional: יש להזין אזור מתאים לעיר %{city}
+            unknown_for_city_informative: האזור לא מתאים לעיר %{city}
+          warnings:
+            contains_too_many_words: מומלץ ששם האזור יכיל פחות מ-%{word_count} מילים

@@ -51,3 +51,42 @@ te:
           warnings:
             contains_too_many_words: ప్రాంతంలో %{word_count} పదాల కంటే తక్కువ ఉండాలని
               సిఫార్సు చేయబడింది
+        district:
+          label:
+            optional: ప్రాంతం (ఐచ్ఛికం)
+            default: ప్రాంతం
+          errors:
+            contains_too_many_words_informative: ప్రాంతం పేరులో %{word_count} కంటే
+              తక్కువ పదాలు ఉండాలి
+            contains_html_tags_instructional: ప్రాంతం పేరులో HTML ఉండకూడదు
+            contains_email_instructional: ప్రాంతం పేరులో ఇమెయిల్ చిరునామా ఉండకూడదు
+            contains_url_informative: ప్రాంతం పేరులో URL ఉండకూడదు
+            contains_emojis_instructional: ప్రాంతం పేరులో ఎమోజీలు ఉండకూడదు
+            contains_email_informative: ప్రాంతం పేరులో ఇమెయిల్ చిరునామా ఉండకూడదు
+            contains_mathematical_symbols_instructional: ప్రాంతం పేరులో గణిత చిహ్నాలు
+              ఉండకూడదు
+            contains_mathematical_symbols_informative: ప్రాంతం పేరులో గణిత చిహ్నాలు
+              ఉండకూడదు
+            blank_informative: ప్రాంతం పేరు ఇవ్వలేదు
+            unknown_for_address_informative: ప్రాంతం పేరు తప్పుగా ఉండవచ్చు
+            contains_too_many_words_instructional: ప్రాంతం పేరులో %{word_count} కంటే
+              తక్కువ పదాలు ఉండాలి
+            contains_emojis_informative: ప్రాంతం పేరులో ఎమోజీలు ఉండకూడదు
+            unknown_for_zip_informative: ఈ ప్రాంతం పేరు %{zip}కి చెల్లదు
+            contains_url_instructional: ప్రాంతం పేరులో URL ఉండకూడదు
+            contains_restricted_characters_instructional: ప్రాంతం పేరులో అక్షరాలు,
+              సంఖ్యలు, స్థానిక భాషా అక్షరాలు మరియు ప్రత్యేక అక్షరాలు మాత్రమే ఉండాలి
+            blank_instructional: ప్రాంతం పేరును నమోదు చేయండి
+            unknown_for_zip_instructional: "%{zip}కి సరైన ప్రాంతం పేరును నమోదు చేయండి"
+            contains_html_tags_informative: ప్రాంతం పేరులో HTML ఉండకూడదు
+            too_long_informative: ప్రాంతం పేరు చాలా పొడవుగా ఉంది
+            contains_restricted_characters_informative: ప్రాంతం పేరులో అనుమతించని
+              అక్షరాలు ఉండకూడదు
+            unknown_for_address_instructional: ప్రాంతం పేరు తప్పుగా ఉండవచ్చు
+            too_long_instructional: ప్రాంతం పేరు చాలా పొడవుగా ఉంది (గరిష్ఠంగా %{limit}
+              అక్షరాలు)
+            unknown_for_city_instructional: "%{city}కి సరైన ప్రాంతం పేరును నమోదు చేయండి"
+            unknown_for_city_informative: ఈ ప్రాంతం పేరు %{city}కి చెల్లదు
+          warnings:
+            contains_too_many_words: ప్రాంతం పేరులో %{word_count} కంటే తక్కువ పదాలు
+              ఉండటం మంచిది

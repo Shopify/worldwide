@@ -49,3 +49,43 @@ et:
           warnings:
             contains_too_many_words: Soovitatav on, et piirkond sisaldaks vähem kui
               %{word_count} sõna
+        district:
+          label:
+            optional: Piirkond (valikuline)
+            default: Piirkond
+          errors:
+            contains_too_many_words_informative: Piirkonna nimi peab sisaldama vähem
+              kui %{word_count} sõna
+            contains_html_tags_instructional: Piirkonna nimi ei tohi sisaldada HTML-i
+            contains_email_instructional: Piirkonna nimi ei tohi sisaldada e-posti
+              aadressi
+            contains_url_informative: Piirkonna nimi ei tohi sisaldada URL-i
+            contains_emojis_instructional: Piirkonna nimi ei tohi sisaldada emodžisid
+            contains_email_informative: Piirkonna nimi ei tohi sisaldada e-posti aadressi
+            contains_mathematical_symbols_instructional: Piirkonna nimi ei tohi sisaldada
+              matemaatilisi sümboleid
+            contains_mathematical_symbols_informative: Piirkonna nimi ei tohi sisaldada
+              matemaatilisi sümboleid
+            blank_informative: Piirkond on puudu
+            unknown_for_address_informative: Piirkond võib olla vale
+            contains_too_many_words_instructional: Piirkonna nimi peab sisaldama vähem
+              kui %{word_count} sõna
+            contains_emojis_informative: Piirkonna nimi ei tohi sisaldada emodžisid
+            unknown_for_zip_informative: Piirkond ei vasta sihtnumbrile %{zip}
+            contains_url_instructional: Piirkonna nimi ei tohi sisaldada URL-i
+            contains_restricted_characters_instructional: Piirkonna nimi võib sisaldada
+              ainult tähti, numbreid, kohaliku keele märke ja erimärke
+            blank_instructional: Sisesta piirkond
+            unknown_for_zip_instructional: Sisesta sihtnumbrile %{zip} vastav piirkond
+            contains_html_tags_informative: Piirkonna nimi ei tohi sisaldada HTML-i
+            too_long_informative: Piirkonna nimi on liiga pikk
+            contains_restricted_characters_informative: Piirkonna nimi ei tohi sisaldada
+              lubamatuid märke
+            unknown_for_address_instructional: Piirkond võib olla vale
+            too_long_instructional: Piirkonna nimi on liiga pikk (lubatud on kuni
+              %{limit} märki)
+            unknown_for_city_instructional: Sisesta linnale %{city} vastav piirkond
+            unknown_for_city_informative: Piirkond ei vasta linnale %{city}
+          warnings:
+            contains_too_many_words: Piirkonna nimi peaks sisaldama vähem kui %{word_count}
+              sõna
