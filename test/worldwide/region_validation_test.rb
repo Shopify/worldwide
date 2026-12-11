@@ -146,6 +146,63 @@ module Worldwide
       end
     end
 
+    # Eircode routing key N91 (Mullingar) is a Westmeath routing key, but it also serves addresses in parts
+    # of County Meath on the Westmeath border, around Kinnegad. "N91 X2Y3" is a made-up Eircode.
+    test "an N91 Eircode is valid for Westmeath and for Meath" do
+      ["WH", "MH"].each do |zone_code|
+        zone = Worldwide.region(code: "IE").zone(code: zone_code)
+
+        assert zone.valid_zip?("N91 X2Y3"), "Expected N91 X2Y3 to be valid for IE-#{zone_code}"
+        assert zone.valid_zone_zip?("N91 X2Y3"), "Expected N91 X2Y3 to be a valid zone zip for IE-#{zone_code}"
+        assert zone.valid_zip?("N91", partial_match: true), "Expected N91 to be a valid partial zip for IE-#{zone_code}"
+      end
+    end
+
+    test "an N91 Eircode is invalid for a county that N91 does not serve" do
+      ["CO", "KE"].each do |zone_code|
+        zone = Worldwide.region(code: "IE").zone(code: zone_code)
+
+        refute zone.valid_zip?("N91 X2Y3"), "Expected N91 X2Y3 to be invalid for IE-#{zone_code}"
+        refute zone.valid_zone_zip?("N91 X2Y3"), "Expected N91 X2Y3 to be an invalid zone zip for IE-#{zone_code}"
+      end
+    end
+
+    test "an N91 Eircode infers Westmeath" do
+      ["N91 X2Y3", "N91X2Y3", "n91 x2y3"].each do |zip|
+        assert_equal "WH", Worldwide.region(code: "IE").zone(zip: zip).legacy_code, "Expected #{zip.inspect} to infer IE-WH"
+      end
+    end
+
+    test "an N91 Eircode normalizes with or without the space" do
+      ["N91 X2Y3", "N91X2Y3", "n91x2y3", " n91 x2y3 "].each do |zip|
+        assert_equal "N91 X2Y3", Zip.normalize(country_code: "IE", zip: zip), "Expected #{zip.inspect} to normalize"
+      end
+    end
+
+    test "an address with an N91 Eircode has no postal code error in Westmeath or Meath, but has one in Cork" do
+      ["WH", "MH"].each do |province_code|
+        address = Worldwide.address(
+          address1: "1 Main Street",
+          city: "Example",
+          country_code: "IE",
+          province_code: province_code,
+          zip: "n91x2y3",
+        )
+
+        assert_empty address.errors.select { |field, _| field == :zip }, "Expected no zip error for IE-#{province_code}"
+      end
+
+      address = Worldwide.address(
+        address1: "1 Main Street",
+        city: "Example",
+        country_code: "IE",
+        province_code: "CO",
+        zip: "N91 X2Y3",
+      )
+
+      assert_includes address.errors, [:zip, :invalid_for_country_and_province]
+    end
+
     test "#valid_zip? with valid partial postal codes" do
       [
         [:CA, "T1Y"],

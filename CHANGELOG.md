@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- Ireland (IE) accepts Eircodes with routing key `N91` (Mullingar) for County Meath (`MH`) as well as Westmeath (`WH`), by adding `N91` to `zips_crossing_provinces`. Before, a Meath address with an N91 Eircode failed postal code validation. An N91 Eircode still infers Westmeath.
 - Fix month and weekday names that omitted inherited CLDR entries for some locales. Missing calendar data now raises a specific error instead of returning a degraded translation. [#732](https://github.com/Shopify/worldwide/pull/732)
 - `Region#valid_zip?` runs 1.8 to 2.6 times faster, and `Address#errors` and `Address#normalize` 1.4 to 1.7 times faster: each postal code regex is compiled once instead of on every call, and finding the zone of a postal code no longer builds a hash of every zone. [#721](https://github.com/Shopify/worldwide/pull/721)
 - `Address#format` allocates about three times fewer objects and `Address#single_line` about half as many; both run 1.4 to 2.3 times faster. A field value that contains a placeholder such as `{zip}` now stays as written; before, another field's value could replace it. [#722](https://github.com/Shopify/worldwide/pull/722)
