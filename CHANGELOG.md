@@ -33,6 +33,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - `Address#format` and `Address#single_line` keep `〒` and `様` in field values and additional lines. They still drop the marks of the Japanese format when the zip or last name is blank or excluded, but before they also deleted them from every value, so a company named `様式会社` became `式会社`. [#726](https://github.com/Shopify/worldwide/pull/726)
 - `Address#single_line` no longer repeats a Brazilian address when the excluded fields leave its address or zip line first; before, `excluded_fields: [:first_name, :last_name, :company]` printed an address with both address lines filled twice. [#724](https://github.com/Shopify/worldwide/pull/724)
 - Postal codes with internal line breaks are preserved and rejected by validation, country suggestions, and zone lookup; leading and trailing line breaks are trimmed during normalization. [#730](https://github.com/Shopify/worldwide/pull/730)
+- Ireland (IE) accepts Eircodes with routing key `K67` (Swords and Dublin Airport) for County Meath (`MH`) as well as Dublin (`D`), by adding `K67` to `zips_crossing_provinces`. Before, a Meath address with a K67 Eircode failed postal code validation. A K67 Eircode still infers Dublin.
 
 ---
 
