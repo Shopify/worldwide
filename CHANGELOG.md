@@ -27,14 +27,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
-- Ireland (IE) accepts Eircodes with routing key `N91` (Mullingar) for County Meath (`MH`) as well as Westmeath (`WH`), by adding `N91` to `zips_crossing_provinces`. Before, a Meath address with an N91 Eircode failed postal code validation. An N91 Eircode still infers Westmeath.
+## [4.0.1] - 2026-12-11
+
+- Ireland (IE) accepts Eircodes with routing key `N91` (Mullingar) for County Meath (`MH`) as well as Westmeath (`WH`), by adding `N91` to `zips_crossing_provinces`. Before, a Meath address with an N91 Eircode failed postal code validation. An N91 Eircode still infers Westmeath. [#760](https://github.com/Shopify/worldwide/pull/760)
 - Fix month and weekday names that omitted inherited CLDR entries for some locales. Missing calendar data now raises a specific error instead of returning a degraded translation. [#732](https://github.com/Shopify/worldwide/pull/732)
 - `Region#valid_zip?` runs 1.8 to 2.6 times faster, and `Address#errors` and `Address#normalize` 1.4 to 1.7 times faster: each postal code regex is compiled once instead of on every call, and finding the zone of a postal code no longer builds a hash of every zone. [#721](https://github.com/Shopify/worldwide/pull/721)
 - `Address#format` allocates about three times fewer objects and `Address#single_line` about half as many; both run 1.4 to 2.3 times faster. A field value that contains a placeholder such as `{zip}` now stays as written; before, another field's value could replace it. [#722](https://github.com/Shopify/worldwide/pull/722)
 - `Address#format` and `Address#single_line` keep `〒` and `様` in field values and additional lines. They still drop the marks of the Japanese format when the zip or last name is blank or excluded, but before they also deleted them from every value, so a company named `様式会社` became `式会社`. [#726](https://github.com/Shopify/worldwide/pull/726)
 - `Address#single_line` no longer repeats a Brazilian address when the excluded fields leave its address or zip line first; before, `excluded_fields: [:first_name, :last_name, :company]` printed an address with both address lines filled twice. [#724](https://github.com/Shopify/worldwide/pull/724)
 - Postal codes with internal line breaks are preserved and rejected by validation, country suggestions, and zone lookup; leading and trailing line breaks are trimmed during normalization. [#730](https://github.com/Shopify/worldwide/pull/730)
-- Ireland (IE) accepts Eircodes with routing key `K67` (Swords and Dublin Airport) for County Meath (`MH`) as well as Dublin (`D`), by adding `K67` to `zips_crossing_provinces`. Before, a Meath address with a K67 Eircode failed postal code validation. A K67 Eircode still infers Dublin.
+- Ireland (IE) accepts Eircodes with routing key `K67` (Swords and Dublin Airport) for County Meath (`MH`) as well as Dublin (`D`), by adding `K67` to `zips_crossing_provinces`. Before, a Meath address with a K67 Eircode failed postal code validation. A K67 Eircode still infers Dublin. [#759](https://github.com/Shopify/worldwide/pull/759)
 
 ---
 
