@@ -533,6 +533,31 @@ module Worldwide
       end
     end
 
+    test "#zip_example follows the format of the UPU addressing sheet" do
+      {
+        "BR" => "22290-175",
+        "EG" => "3759914",
+        "PE" => "15074",
+        "SV" => "1101",
+        "TZ" => "11101",
+        "VN" => "11517",
+      }.each do |country_code, expected|
+        region = Worldwide.region(code: country_code)
+
+        assert_equal expected, region.zip_example
+        assert_equal expected, Zip.normalize(country_code: country_code, zip: region.zip_example)
+      end
+    end
+
+    test "#example_address of El Salvador has a 4-digit zip without the CP prefix" do
+      assert_equal "1101", Worldwide.region(code: "SV").example_address["zip"]
+    end
+
+    test "#zip_type is NUMERIC for the digit-only examples of Peru and El Salvador" do
+      assert_equal "NUMERIC", Worldwide.region(code: "PE").zip_type
+      assert_equal "NUMERIC", Worldwide.region(code: "SV").zip_type
+    end
+
     test "#zip_type returns nil when no zip example is set" do
       assert_nil Worldwide.region(code: "HK").zip_type
     end
