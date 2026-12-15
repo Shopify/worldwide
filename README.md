@@ -596,16 +596,18 @@ The output directory holds `address-components.json`, `manifest.json` and a copy
 For each country the artifact carries:
 
 - `code`, `name`, and `coverage`: `structured` where the country has a layout with separate fields for some combination of street name, street number and district, `flat` where it uses address lines. Every country is in the artifact; `coverage` says which layouts it has.
-- `fields`: every field in any layout, with its `label`, `kind` (`standard` or `component`), and `requirement`:
+- `fields`: every field the country uses, with its `label`, `kind`, and `requirement`. The country uses postal codes if `fields` includes `postalCode`; some territories with a single fixed code show it without collecting it.
+  - `kind` is `component` for an address line component, a field whose value is composed into `address1` or `address2`, such as `streetName` or `district`, and `standard` for every other field.
   - `required` and `optional` are the country-level default, which a merchant can override where configuration allows.
   - `configurable` means the merchant's configuration determines whether the field is hidden, optional or required, not the country (`company`, `phone`). Don't treat it as `required` or `optional`.
   - `fixedValue`, when present, is the value of the field for every address in the country, such as the single postal code of Gibraltar or the city of Singapore. Supply it without asking the buyer. A field with a fixed value can be absent from every layout.
 - `layouts.edit` and `layouts.show`, each with `flat` and `structured`: rows of field keys for a form (`edit`) and for display (`show`). Both `structured` layouts are `null` for a `flat` country. `show` rows may contain literal text, as `{ "text": "〒" }`; the schema describes how to render a row.
-- `postalCode.used`: whether the country uses postal codes. Some territories with a single fixed code show it without collecting it.
 
 Two versions travel with the artifact. `schemaVersion` is semver and versions the shape of the JSON: a consumer checks it to know whether their parser still works. `release` is a date and versions the content: a newer date means newer country facts, with the shape possibly unchanged. Neither is this gem's version, which the manifest records as provenance.
 
-A minor version can add optional properties and field keys. Ignore properties you don't recognize, at any level, and render a field key you don't know as a text input with its `label` and `requirement`. The schema allows both, so a newer minor version still validates against an older schema of the same major version.
+A minor version can add optional properties and field keys. Ignore properties you don't recognize, at any level. Accept field keys you don't know, and render a field only if you can store or submit its value: a preview renders an unknown key as a text input with its `label` and `requirement`, in the position `edit` gives it, and a consumer that submits addresses to an API leaves it out, using the flat layout instead if the key is `required`. The schema allows both, so a newer minor version still validates against an older schema of the same major version.
+
+Labels, country names and fixed values are in English, and `locale` is `en`. The schema accepts any language tag in `locale`.
 
 Field keys are the artifact's vocabulary (`postalCode`, `provinceCode`, `countryCode`, `additionalInformation`), not the parameter names of any particular API. The artifact and its schema are the contract; the Ruby methods the exporter reads are not part of it. The artifact is not a validation contract, not shop configuration, and not a statement of which countries Shopify supports.
 
