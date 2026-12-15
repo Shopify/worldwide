@@ -45,6 +45,17 @@ class AddressComponentsExporterTest < Minitest::Test
     end
   end
 
+  def test_artifact_is_in_english_and_the_schema_accepts_any_language_tag
+    assert_equal("en", @artifact[:locale])
+
+    ["en", "fr", "pt-BR", "zh-Hant-TW", "yue"].each do |locale|
+      assert_empty(schema_errors(json_artifact.merge("locale" => locale)), locale)
+    end
+    ["", "EN", "en_US", "english", "e"].each do |locale|
+      refute_empty(schema_errors(json_artifact.merge("locale" => locale)), locale.inspect)
+    end
+  end
+
   def test_export_is_deterministic
     again = Worldwide::AddressComponents::Exporter.new(release: RELEASE).export
 
@@ -84,7 +95,6 @@ class AddressComponentsExporterTest < Minitest::Test
 
           assert_equal(used.uniq, used, c[:code])
           assert_empty(used - keys, c[:code])
-          refute_includes(used, "postalCode", c[:code]) unless c[:postalCode][:used]
         end
       end
     end
@@ -110,6 +120,12 @@ class AddressComponentsExporterTest < Minitest::Test
     assert_nil(field(country("HK"), "postalCode"))
   end
 
+  def test_postal_code_is_a_field_exactly_where_the_country_uses_postal_codes
+    @artifact[:countries].each do |c|
+      assert_equal(Worldwide.region(code: c[:code]).has_zip?, !field(c, "postalCode").nil?, c[:code])
+    end
+  end
+
   def test_fixed_postal_codes_come_from_autofill_zip
     @artifact[:countries].each do |c|
       region = Worldwide.region(code: c[:code])
@@ -120,7 +136,6 @@ class AddressComponentsExporterTest < Minitest::Test
       end
 
       assert_equal(region.autofill_zip, postal_code[:fixedValue], c[:code])
-      assert_equal(true, c[:postalCode][:used], c[:code])
       assert_equal(region.zip_required? ? "required" : "optional", postal_code[:requirement], c[:code])
     end
   end
@@ -186,8 +201,7 @@ class AddressComponentsExporterTest < Minitest::Test
   def test_exported_objects_carry_only_known_properties
     assert_equal([:schemaVersion, :release, :locale, :countries], @artifact.keys)
     @artifact[:countries].each do |c|
-      assert_equal([:code, :name, :coverage, :postalCode, :fields, :layouts], c.keys, c[:code])
-      assert_equal([:used], c[:postalCode].keys, c[:code])
+      assert_equal([:code, :name, :coverage, :fields, :layouts], c.keys, c[:code])
       c[:fields].each do |f|
         assert_empty(f.keys - [:key, :label, :kind, :requirement, :fixedValue], "#{c[:code]}.#{f[:key]}")
       end
@@ -205,7 +219,7 @@ class AddressComponentsExporterTest < Minitest::Test
     data = json_artifact
     data["futureProperty"] = true
     jp = data["countries"].find { |c| c["code"] == "JP" }
-    [jp, jp["postalCode"], jp["fields"].first, jp["layouts"], jp["layouts"]["edit"], jp["layouts"]["show"]].each do |object|
+    [jp, jp["fields"].first, jp["layouts"], jp["layouts"]["edit"], jp["layouts"]["show"]].each do |object|
       object["futureProperty"] = true
     end
     jp["layouts"]["show"]["flat"].flatten.grep(Hash).first["futureProperty"] = true

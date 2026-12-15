@@ -104,7 +104,6 @@ module Worldwide
           code: code,
           name: region.full_name,
           coverage: structured ? "structured" : "flat",
-          postalCode: { used: region.has_zip? },
           fields: fields(region),
           layouts: {
             edit: {

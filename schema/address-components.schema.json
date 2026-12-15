@@ -15,7 +15,11 @@
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(\\.[0-9]+)?$",
       "description": "Version of the content: a date, with .N for a second release the same day. Independent of schemaVersion and of the worldwide gem version."
     },
-    "locale": { "const": "en" },
+    "locale": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "description": "BCP 47 language tag of every label, name and fixedValue in the artifact. This version is published in en only. The schema accepts any language tag, so an artifact in another language validates against it."
+    },
     "countries": {
       "type": "array",
       "minItems": 1,
@@ -26,7 +30,7 @@
     "fieldKey": {
       "type": "string",
       "pattern": "^[a-z][a-zA-Z0-9]*$",
-      "description": "Identifies a stored value, not display text. Field keys are an open list of camelCase strings: consumers must accept a key they do not know and render it as a text input with its label and requirement, in the position that edit gives it."
+      "description": "Identifies a stored value, not display text. Field keys are an open list of camelCase strings, and a new key comes with a minor version. Consumers must accept a key they do not know, and render a field only if they can store or submit its value. A preview renders an unknown key as a text input with its label and requirement, in the position that edit gives it. A consumer that submits addresses to an API leaves out a key it cannot map, so it never collects a value it would drop. If that key is required, it uses the flat layout instead."
     },
     "editLayout": {
       "description": "Rows of fields for an input form. Each row is a list of field keys.",
@@ -67,7 +71,10 @@
       "properties": {
         "key": { "$ref": "#/definitions/fieldKey" },
         "label": { "type": "string", "minLength": 1 },
-        "kind": { "enum": ["standard", "component"] },
+        "kind": {
+          "enum": ["standard", "component"],
+          "description": "`component`: an address line component, a field whose value is composed into address1 or address2, such as streetName or district. `standard`: every other field."
+        },
         "requirement": {
           "enum": ["required", "optional", "configurable"],
           "description": "`required` and `optional` are the country-level default. A merchant can make a field optional, required or hidden where configuration allows an override; the artifact does not describe a particular shop's resolved configuration. `configurable` means the merchant's configuration determines the requirement, not the country: the merchant determines whether the field is hidden, optional or required, and the artifact cannot determine that setting. A consumer must not treat `configurable` as `required` or `optional`."
@@ -85,7 +92,6 @@
         "code",
         "name",
         "coverage",
-        "postalCode",
         "fields",
         "layouts"
       ],
@@ -96,12 +102,8 @@
           "enum": ["structured", "flat"],
           "description": "`structured`: the country has a layout with separate fields for some combination of street name, street number and district, and both `structured` layouts are present. `flat`: the country uses address lines, and both `structured` layouts are null. A structured shape does not mean that any shop or API exposes it."
         },
-        "postalCode": {
-          "type": "object",
-          "required": ["used"],
-          "properties": { "used": { "type": "boolean" } }
-        },
         "fields": {
+          "description": "Every field the country uses, including fields that no layout contains, such as a fixed city. The country uses postal codes if fields include postalCode.",
           "type": "array",
           "minItems": 1,
           "items": { "$ref": "#/definitions/field" }
