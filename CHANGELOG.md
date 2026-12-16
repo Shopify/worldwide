@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- The United Arab Emirates (AE) zone lookup by name finds Abu Dhabi (`AE-AZ`) by `أبوظبي`, the spelling without a space that the UAE government portal uses. Before, only `أبو ظبي` matched, and `أبوظبي` returned the unknown region. [#765](https://github.com/Shopify/worldwide/pull/765)
 - Calling `Config.configure_i18n` again no longer appends worldwide's locale files to `I18n.load_path` a second time. Before, the repeat call put them after an app's own translation files, so worldwide's translations overrode the app's again, and the load path grew with every call. Entries already in the load path keep their position. [#755](https://github.com/Shopify/worldwide/pull/755)
 
 ---
