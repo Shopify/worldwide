@@ -27,7 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
-- Türkiye (TR): each of the 81 provinces (il) also resolves by its Turkish spelling, by its ASCII spelling and by its Turkish spelling in Turkish capital letters, such as `İzmir`, `Izmir` and `İZMİR`, or `Çanakkale` and `Canakkale`. Before, `Region#zone(name:)` matched `İstanbul` only in the Turkish locale, never matched `İzmir`, matched no ASCII spelling with `ç`, `ğ`, `ö`, `ş`, `ü` or `â`, such as `Canakkale`, and matched no Turkish capitals with a dotted `İ` in place of `i`, such as `DİYARBAKIR`. [#766](https://github.com/Shopify/worldwide/pull/766)
+- Türkiye (TR): each of the 81 provinces (il) also resolves by its Turkish spelling, by its ASCII spelling and by its Turkish spelling in Turkish capital letters, such as `İzmir`, `Izmir` and `İZMİR`, or `Çanakkale` and `Canakkale`. Before, `Region#zone(name:)` matched `İstanbul` only in the Turkish locale, never matched `İzmir`, matched no ASCII spelling of a name with `ç`, `ğ`, `ö`, `ş`, `ü` or `â`, such as `Canakkale`, and matched no Turkish capitals with a dotted `İ` in place of `i`, such as `DİYARBAKIR`. [#766](https://github.com/Shopify/worldwide/pull/766)
 - Calling `Config.configure_i18n` again no longer appends worldwide's locale files to `I18n.load_path` a second time. Before, the repeat call put them after an app's own translation files, so worldwide's translations overrode the app's again, and the load path grew with every call. Entries already in the load path keep their position. [#755](https://github.com/Shopify/worldwide/pull/755)
 
 ---

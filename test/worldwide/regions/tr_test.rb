@@ -8,15 +8,19 @@ module Worldwide
     # with ASCII letters, such as "Canakkale".
     TURKISH_TO_ASCII = {
       "â" => "a",
+      "Â" => "A",
       "ç" => "c",
       "Ç" => "C",
       "ğ" => "g",
+      "Ğ" => "G",
       "ı" => "i",
       "İ" => "I",
       "ö" => "o",
+      "Ö" => "O",
       "ş" => "s",
       "Ş" => "S",
       "ü" => "u",
+      "Ü" => "U",
     }.freeze
     TURKISH_LETTERS = Regexp.union(TURKISH_TO_ASCII.keys)
     LOCALES = [:en, :tr].freeze
