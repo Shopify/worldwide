@@ -2,6 +2,12 @@
 
 require "i18n"
 require "active_support"
+# `require "active_support"` loads no core extensions. Rails apps load them anyway, so name the
+# ones Worldwide calls, for apps that use it without Rails.
+require "active_support/core_ext/enumerable"
+require "active_support/core_ext/object/blank"
+require "active_support/core_ext/string/inflections"
+require "active_support/values/time_zone"
 require "yaml"
 
 require "worldwide/config"
