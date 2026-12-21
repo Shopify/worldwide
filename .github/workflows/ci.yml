@@ -33,3 +33,37 @@ jobs:
     - name: CLDR Rake Tasks Integration Test
       run: bin/test-cldr-rake-tasks
 
+  # Installs and builds the gem the way the release deploy does, so a change
+  # that would break the release fails on the pull request instead:
+  # the latest stable Ruby, a frozen bundle with every group, and an HTTP proxy.
+  release-build:
+    runs-on: ubuntu-latest
+    name: Release build / latest Ruby
+    services:
+      proxy:
+        image: ubuntu/squid:latest
+        ports:
+          - 3128:3128
+    steps:
+    - name: Check out code
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - name: Set up the latest stable Ruby
+      uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+      with:
+        ruby-version: ruby
+    - name: Install the bundle through the proxy
+      env:
+        http_proxy: http://localhost:3128
+        https_proxy: http://localhost:3128
+        no_proxy: localhost,127.0.0.1
+      run: |
+        bundle config set --local frozen true
+        bundle config set --local without ''
+        bundle install --jobs 4 --retry 2
+    - name: Build the gem
+      run: gem build worldwide.gemspec
+    - name: Install and load the built gem
+      working-directory: ${{ runner.temp }}
+      run: |
+        gem install --no-document "$GITHUB_WORKSPACE"/worldwide-*.gem
+        ruby -e 'require "worldwide"; puts Worldwide::VERSION'
