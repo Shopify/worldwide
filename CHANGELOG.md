@@ -28,7 +28,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## [Unreleased]
 
 - The United Arab Emirates (AE) zone lookup by name finds Abu Dhabi (`AE-AZ`) by `أبوظبي`, the spelling without a space that the UAE government portal uses. Before, only `أبو ظبي` matched, and `أبوظبي` returned the unknown region. [#765](https://github.com/Shopify/worldwide/pull/765)
+- Türkiye (TR): `Region#zone(name:)` now finds each of the 81 provinces by its Turkish spelling, its ASCII spelling and its Turkish capitals, such as `İzmir`, `Izmir` and `İZMİR`. [#766](https://github.com/Shopify/worldwide/pull/766)
 - Calling `Config.configure_i18n` again no longer appends worldwide's locale files to `I18n.load_path` a second time. Before, the repeat call put them after an app's own translation files, so worldwide's translations overrode the app's again, and the load path grew with every call. Entries already in the load path keep their position. [#755](https://github.com/Shopify/worldwide/pull/755)
+- `Names.full`, `Names.abbreviated`, `Address#concatenate_address1` and `concatenate_address2`, `split_address1` and `split_address2`, and `TimeZone.all` work outside Rails. Worldwide now requires the ActiveSupport core extensions it uses instead of relying on the app to load them. [#733](https://github.com/Shopify/worldwide/pull/733)
 
 ---
 
