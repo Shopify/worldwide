@@ -609,7 +609,7 @@ A minor version can add optional properties and field keys. Ignore properties yo
 
 Labels, country names and fixed values are in English, and `locale` is `en`. The schema accepts any language tag in `locale`.
 
-Field keys are the artifact's vocabulary (`postalCode`, `provinceCode`, `countryCode`, `additionalInformation`), not the parameter names of any particular API. The artifact and its schema are the contract; the Ruby methods the exporter reads are not part of it. The artifact is not a validation contract, not shop configuration, and not a statement of which countries Shopify supports.
+Field keys are the artifact's vocabulary (`postalCode`, `provinceCode`, `countryCode`, `additionalInformation`), not the parameter names of any particular API. The artifact and its schema are the public contract. This gem's Ruby API is for Shopify's use. The artifact is not a validation contract, not shop configuration, and not a statement of which countries Shopify supports.
 
 ### 🗓  / ⌚  Date and Time formats
 ```ruby
