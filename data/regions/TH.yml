@@ -100,18 +100,24 @@ zones:
   code: TH-36
   iso_code: TH-36
   tax: 0.0
+  neighboring_zones:
+  - TH-30 # Nakhon Ratchasima
   zip_prefixes:
   - '36'
 - name: Chanthaburi
   code: TH-22
   iso_code: TH-22
   tax: 0.0
+  neighboring_zones:
+  - TH-21 # Rayong
   zip_prefixes:
   - '22'
 - name: Chiang Mai
   code: TH-50
   iso_code: TH-50
   tax: 0.0
+  neighboring_zones:
+  - TH-58 # Mae Hong Son
   zip_prefixes:
   - '50'
 - name: Chiang Rai
@@ -180,6 +186,9 @@ zones:
   code: TH-71
   iso_code: TH-71
   tax: 0.0
+  neighboring_zones:
+  - TH-70 # Ratchaburi
+  - TH-72 # Suphan Buri
   zip_prefixes:
   - '71'
 - name: Khon Kaen
@@ -192,6 +201,8 @@ zones:
   code: TH-81
   iso_code: TH-81
   tax: 0.0
+  neighboring_zones:
+  - TH-80 # Nakhon Si Thammarat
   zip_prefixes:
   - '81'
 - name: Lampang
@@ -218,12 +229,17 @@ zones:
   code: TH-16
   iso_code: TH-16
   tax: 0.0
+  neighboring_zones:
+  - TH-14 # Phra Nakhon Si Ayutthaya
+  - TH-19 # Saraburi
   zip_prefixes:
   - '15'
 - name: Mae Hong Son
   code: TH-58
   iso_code: TH-58
   tax: 0.0
+  neighboring_zones:
+  - TH-50 # Chiang Mai
   zip_prefixes:
   - '58'
 - name: Maha Sarakham
@@ -260,6 +276,9 @@ zones:
   code: TH-30
   iso_code: TH-30
   tax: 0.0
+  neighboring_zones:
+  - TH-19 # Saraburi
+  - TH-36 # Chaiyaphum
   zip_prefixes:
   - '30'
 - name: Nakhon Sawan
@@ -272,6 +291,8 @@ zones:
   code: TH-80
   iso_code: TH-80
   tax: 0.0
+  neighboring_zones:
+  - TH-81 # Krabi
   zip_prefixes:
   - '80'
 - name: Nan
@@ -308,6 +329,8 @@ zones:
   code: TH-13
   iso_code: TH-13
   tax: 0.0
+  neighboring_zones:
+  - TH-14 # Phra Nakhon Si Ayutthaya
   zip_prefixes:
   - '12'
 - name: Pattani
@@ -328,6 +351,8 @@ zones:
   code: TH-82
   iso_code: TH-82
   tax: 0.0
+  neighboring_zones:
+  - TH-83 # Phuket
   zip_prefixes:
   - '82'
 - name: Phatthalung
@@ -370,6 +395,10 @@ zones:
   code: TH-14
   iso_code: TH-14
   tax: 0.0
+  neighboring_zones:
+  - TH-13 # Pathum Thani
+  - TH-16 # Lopburi
+  - TH-19 # Saraburi
   zip_prefixes:
   - '13'
 - name: Phrae
@@ -382,6 +411,8 @@ zones:
   code: TH-83
   iso_code: TH-83
   tax: 0.0
+  neighboring_zones:
+  - TH-82 # Phangnga
   zip_prefixes:
   - '83'
 - name: Prachin Buri
@@ -406,12 +437,17 @@ zones:
   code: TH-70
   iso_code: TH-70
   tax: 0.0
+  neighboring_zones:
+  - TH-71 # Kanchanaburi
+  - TH-74 # Samut Sakhon
   zip_prefixes:
   - '70'
 - name: Rayong
   code: TH-21
   iso_code: TH-21
   tax: 0.0
+  neighboring_zones:
+  - TH-22 # Chanthaburi
   zip_prefixes:
   - '21'
 - name: Roi Et
@@ -449,6 +485,8 @@ zones:
   code: TH-74
   iso_code: TH-74
   tax: 0.0
+  neighboring_zones:
+  - TH-70 # Ratchaburi
   zip_prefixes:
   - '74'
 - name: Samut Songkhram
@@ -461,6 +499,10 @@ zones:
   code: TH-19
   iso_code: TH-19
   tax: 0.0
+  neighboring_zones:
+  - TH-14 # Phra Nakhon Si Ayutthaya
+  - TH-16 # Lopburi
+  - TH-30 # Nakhon Ratchasima
   zip_prefixes:
   - '18'
 - name: Satun
@@ -499,6 +541,8 @@ zones:
   code: TH-72
   iso_code: TH-72
   tax: 0.0
+  neighboring_zones:
+  - TH-71 # Kanchanaburi
   zip_prefixes:
   - '72'
 - name: Surat Thani
@@ -568,7 +612,49 @@ zones:
   zip_prefixes:
   - '35'
 zips_crossing_provinces:
+  '13180':
+    - TH-14 # Phra Nakhon Si Ayutthaya
+    - TH-13 # Pathum Thani: part of Khlong Nueng, Khlong Luang
+  '13240':
+    - TH-14 # Phra Nakhon Si Ayutthaya
+    - TH-16 # Lopburi: Kong Thanu, Mueang Lop Buri
+  '18220':
+    - TH-19 # Saraburi
+    - TH-16 # Lopburi: Huai Khun Ram, Phatthana Nikhom
+  '18250':
+    - TH-19 # Saraburi
+    - TH-14 # Phra Nakhon Si Ayutthaya: part of Rasom, Phachi
+  '18270':
+    - TH-19 # Saraburi
+    - TH-14 # Phra Nakhon Si Ayutthaya: most of Tha Luang, Tha Ruea
   '20150':
     - TH-S # Pattaya City
     - TH-20 # Chon Buri
+  '22160':
+    - TH-22 # Chanthaburi
+    - TH-21 # Rayong: Kong Din, Klaeng
+  '30130':
+    - TH-30 # Nakhon Ratchasima
+    - TH-19 # Saraburi: Lam Phaya Klang and Lam Somphung, Muak Lek
+  '36220':
+    - TH-36 # Chaiyaphum
+    - TH-30 # Nakhon Ratchasima: Ban Praeng and Nong Sai, Dan Khun Thot
+  '58130':
+    - TH-58 # Mae Hong Son
+    - TH-50 # Chiang Mai: Kanlayaniwatthana
+  '70190':
+    - TH-70 # Ratchaburi
+    - TH-71 # Kanchanaburi: Sanam Yae, Tha Maka
+  '70210':
+    - TH-70 # Ratchaburi
+    - TH-74 # Samut Sakhon: parts of Rong Khe and Nong Song Hong, Ban Phaeo
+  '71170':
+    - TH-71 # Kanchanaburi
+    - TH-72 # Suphan Buri: parts of Nong Bo, Song Phi Nong, and Chorakhe Sam Phan, U Thong
+  '80240':
+    - TH-80 # Nakhon Si Thammarat
+    - TH-81 # Krabi: Sin Pun and Khok Han, Khao Phanom
+  '83000':
+    - TH-83 # Phuket
+    - TH-82 # Phangnga: Phru Nai, Ko Yao
 timezone: Asia/Bangkok
