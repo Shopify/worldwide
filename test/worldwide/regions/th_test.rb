@@ -54,5 +54,41 @@ module Worldwide
         [:zip, :invalid_for_country_and_province],
       )
     end
+
+    test "every province resolves by its Thai name, with and without จังหวัด, in English and in Thai" do
+      thailand = Worldwide.region(code: "TH")
+      locales = [:en, :th]
+
+      thailand.zones.each do |zone|
+        full_name = zone.full_name(locale: :th)
+
+        [full_name, full_name.delete_prefix("จังหวัด")].each do |name|
+          locales.each do |locale|
+            I18n.with_locale(locale) do
+              assert_equal zone.legacy_code, thailand.zone(name: name).legacy_code, "Unexpected province for #{name} in #{locale}"
+            end
+          end
+        end
+      end
+    end
+
+    test "no province name or alternate matches another province" do
+      names = Worldwide.region(code: "TH").zones.flat_map do |zone|
+        [zone.legacy_name, *zone.name_alternates].map(&:upcase).uniq
+      end
+
+      assert_equal names.uniq, names
+    end
+
+    test "Google's Latin spellings that differ from ours resolve" do
+      {
+        "Chumpon" => "TH-86",
+        "Phang Nga" => "TH-82",
+        "Phattalung" => "TH-93",
+        "Suphanburi" => "TH-72",
+      }.each do |name, code|
+        assert_equal code, Worldwide.region(code: "TH").zone(name: name).legacy_code
+      end
+    end
   end
 end
