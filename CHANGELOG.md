@@ -28,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## [Unreleased]
 
 - `Config.configure_i18n` keeps a configured locale that CLDR doesn't know, like `ht`, instead of dropping it from `available_locales`. Such a locale falls back to root data, so apps that configure it no longer get `I18n::InvalidLocale`. [#734](https://github.com/Shopify/worldwide/pull/734)
+- Thailand (TH) accepts 14 postal codes for a second province that they also serve, by adding them to `zips_crossing_provinces`. For example, `30130` is now valid for Saraburi (`TH-19`) as well as Nakhon Ratchasima (`TH-30`). Before, an address in the second province failed postal code validation. Each code still infers the same province. The other codes are `13180`, `13240`, `18220`, `18250`, `18270`, `22160`, `36220`, `58130`, `70190`, `70210`, `71170`, `80240` and `83000`.
 
 ## [4.0.2] - 2026-12-21
 
