@@ -61,6 +61,16 @@ module Worldwide
       end
     end
 
+    test "#configure_i18n keeps a configured locale that CLDR doesn't know, falling back to root" do
+      config = Worldwide::RubyI18nConfig.new
+      config.available_locales = [:en, :ht]
+
+      Worldwide::Config.configure_i18n(i18n_config: config)
+
+      assert_includes config.available_locales, :ht
+      assert_equal [:ht, :root], Worldwide::Cldr.fallbacks[:ht]
+    end
+
     test "#configure loads Latin CLDR data for the buyer Serbian locale" do
       config = Worldwide::RubyI18nConfig.new
       config.available_locales = [:sr]
