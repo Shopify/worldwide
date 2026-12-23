@@ -651,7 +651,7 @@ module Worldwide
 
     test "#name_alternates returns values as expected on zones" do
       [
-        [:th, "TH-10", ["Krung Thep Maha Nakhon"]],
+        [:th, "TH-10", ["Krung Thep Maha Nakhon", "กรุงเทพมหานคร"]],
         [:jp, "JP-01", ["Hokkaido Prefecture", "北海道"]],
         [:ca, "ON", []],
       ].each do |region_code, zone_code, expected_alternates|
