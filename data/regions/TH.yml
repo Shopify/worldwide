@@ -28,12 +28,18 @@ example_address:
   phone: 02 281 7878
 zones:
 - name: Amnat Charoen
+  name_alternates:
+  - อำนาจเจริญ
+  - จังหวัดอำนาจเจริญ
   code: TH-37
   iso_code: TH-37
   tax: 0.0
   zip_prefixes:
   - '37'
 - name: Ang Thong
+  name_alternates:
+  - อ่างทอง
+  - จังหวัดอ่างทอง
   code: TH-15
   iso_code: TH-15
   tax: 0.0
@@ -42,6 +48,7 @@ zones:
 - name: Bangkok
   name_alternates:
   - Krung Thep Maha Nakhon
+  - กรุงเทพมหานคร
   code: TH-10
   iso_code: TH-10
   tax: 0.0
@@ -71,6 +78,10 @@ zones:
   - '108'
   - '109'
 - name: Bueng Kan
+  name_alternates:
+  - บึงกาฬ
+  - จังหวัดบึงกาฬ
+  - จังหวัด บึงกาฬ
   code: TH-38
   iso_code: TH-38
   tax: 0.0
@@ -79,48 +90,77 @@ zones:
 - name: Buriram
   name_alternates:
   - Buri Ram
+  - บุรีรัมย์
+  - จังหวัดบุรีรัมย์
   code: TH-31
   iso_code: TH-31
   tax: 0.0
   zip_prefixes:
   - '31'
 - name: Chachoengsao
+  name_alternates:
+  - ฉะเชิงเทรา
+  - จังหวัดฉะเชิงเทรา
   code: TH-24
   iso_code: TH-24
   tax: 0.0
   zip_prefixes:
   - '24'
 - name: Chai Nat
+  name_alternates:
+  - ชัยนาท
+  - จังหวัดชัยนาท
   code: TH-18
   iso_code: TH-18
   tax: 0.0
   zip_prefixes:
   - '17'
 - name: Chaiyaphum
+  name_alternates:
+  - ชัยภูมิ
+  - จังหวัดชัยภูมิ
   code: TH-36
   iso_code: TH-36
   tax: 0.0
+  neighboring_zones:
+  - TH-30 # Nakhon Ratchasima
   zip_prefixes:
   - '36'
 - name: Chanthaburi
+  name_alternates:
+  - จันทบุรี
+  - จังหวัดจันทบุรี
   code: TH-22
   iso_code: TH-22
   tax: 0.0
+  neighboring_zones:
+  - TH-21 # Rayong
   zip_prefixes:
   - '22'
 - name: Chiang Mai
+  name_alternates:
+  - เชียงใหม่
+  - จังหวัดเชียงใหม่
   code: TH-50
   iso_code: TH-50
   tax: 0.0
+  neighboring_zones:
+  - TH-58 # Mae Hong Son
   zip_prefixes:
   - '50'
 - name: Chiang Rai
+  name_alternates:
+  - เชียงราย
+  - จังหวัดเชียงราย
   code: TH-57
   iso_code: TH-57
   tax: 0.0
   zip_prefixes:
   - '57'
 - name: Chon Buri
+  name_alternates:
+  - ชลบุรี
+  - จังหวัดชลบุรี
   code: TH-20
   iso_code: TH-20
   tax: 0.0
@@ -159,54 +199,87 @@ zones:
   - '208'
   - '209'
 - name: Chumphon
+  name_alternates:
+  - Chumpon
+  - ชุมพร
+  - จังหวัดชุมพร
   code: TH-86
   iso_code: TH-86
   tax: 0.0
   zip_prefixes:
   - '86'
 - name: Kalasin
+  name_alternates:
+  - กาฬสินธุ์
+  - จังหวัดกาฬสินธุ์
   code: TH-46
   iso_code: TH-46
   tax: 0.0
   zip_prefixes:
   - '46'
 - name: Kamphaeng Phet
+  name_alternates:
+  - กำแพงเพชร
+  - จังหวัดกำแพงเพชร
   code: TH-62
   iso_code: TH-62
   tax: 0.0
   zip_prefixes:
   - '62'
 - name: Kanchanaburi
+  name_alternates:
+  - กาญจนบุรี
+  - จังหวัดกาญจนบุรี
   code: TH-71
   iso_code: TH-71
   tax: 0.0
+  neighboring_zones:
+  - TH-70 # Ratchaburi
+  - TH-72 # Suphan Buri
   zip_prefixes:
   - '71'
 - name: Khon Kaen
+  name_alternates:
+  - ขอนแก่น
+  - จังหวัดขอนแก่น
   code: TH-40
   iso_code: TH-40
   tax: 0.0
   zip_prefixes:
   - '40'
 - name: Krabi
+  name_alternates:
+  - กระบี่
+  - จังหวัดกระบี่
   code: TH-81
   iso_code: TH-81
   tax: 0.0
+  neighboring_zones:
+  - TH-80 # Nakhon Si Thammarat
   zip_prefixes:
   - '81'
 - name: Lampang
+  name_alternates:
+  - ลำปาง
+  - จังหวัดลำปาง
   code: TH-52
   iso_code: TH-52
   tax: 0.0
   zip_prefixes:
   - '52'
 - name: Lamphun
+  name_alternates:
+  - ลำพูน
+  - จังหวัดลำพูน
   code: TH-51
   iso_code: TH-51
   tax: 0.0
   zip_prefixes:
   - '51'
 - name: Loei
+  name_alternates:
+  - เลย
+  - จังหวัดเลย
   code: TH-42
   iso_code: TH-42
   tax: 0.0
@@ -215,108 +288,173 @@ zones:
 - name: Lopburi
   name_alternates:
   - Lop Buri
+  - ลพบุรี
+  - จังหวัดลพบุรี
   code: TH-16
   iso_code: TH-16
   tax: 0.0
+  neighboring_zones:
+  - TH-14 # Phra Nakhon Si Ayutthaya
+  - TH-19 # Saraburi
   zip_prefixes:
   - '15'
 - name: Mae Hong Son
+  name_alternates:
+  - แม่ฮ่องสอน
+  - จังหวัดแม่ฮ่องสอน
   code: TH-58
   iso_code: TH-58
   tax: 0.0
+  neighboring_zones:
+  - TH-50 # Chiang Mai
   zip_prefixes:
   - '58'
 - name: Maha Sarakham
+  name_alternates:
+  - มหาสารคาม
+  - จังหวัดมหาสารคาม
   code: TH-44
   iso_code: TH-44
   tax: 0.0
   zip_prefixes:
   - '44'
 - name: Mukdahan
+  name_alternates:
+  - มุกดาหาร
+  - จังหวัดมุกดาหาร
   code: TH-49
   iso_code: TH-49
   tax: 0.0
   zip_prefixes:
   - '49'
 - name: Nakhon Nayok
+  name_alternates:
+  - นครนายก
+  - จังหวัดนครนายก
   code: TH-26
   iso_code: TH-26
   tax: 0.0
   zip_prefixes:
   - '26'
 - name: Nakhon Pathom
+  name_alternates:
+  - นครปฐม
+  - จังหวัดนครปฐม
   code: TH-73
   iso_code: TH-73
   tax: 0.0
   zip_prefixes:
   - '73'
 - name: Nakhon Phanom
+  name_alternates:
+  - นครพนม
+  - จังหวัดนครพนม
   code: TH-48
   iso_code: TH-48
   tax: 0.0
   zip_prefixes:
   - '48'
 - name: Nakhon Ratchasima
+  name_alternates:
+  - นครราชสีมา
+  - จังหวัดนครราชสีมา
   code: TH-30
   iso_code: TH-30
   tax: 0.0
+  neighboring_zones:
+  - TH-19 # Saraburi
+  - TH-36 # Chaiyaphum
   zip_prefixes:
   - '30'
 - name: Nakhon Sawan
+  name_alternates:
+  - นครสวรรค์
+  - จังหวัดนครสวรรค์
   code: TH-60
   iso_code: TH-60
   tax: 0.0
   zip_prefixes:
   - '60'
 - name: Nakhon Si Thammarat
+  name_alternates:
+  - นครศรีธรรมราช
+  - จังหวัดนครศรีธรรมราช
   code: TH-80
   iso_code: TH-80
   tax: 0.0
+  neighboring_zones:
+  - TH-81 # Krabi
   zip_prefixes:
   - '80'
 - name: Nan
+  name_alternates:
+  - น่าน
+  - จังหวัดน่าน
   code: TH-55
   iso_code: TH-55
   tax: 0.0
   zip_prefixes:
   - '55'
 - name: Narathiwat
+  name_alternates:
+  - นราธิวาส
+  - จังหวัดนราธิวาส
   code: TH-96
   iso_code: TH-96
   tax: 0.0
   zip_prefixes:
   - '96'
 - name: Nong Bua Lam Phu
+  name_alternates:
+  - หนองบัวลำภู
+  - จังหวัดหนองบัวลำภู
   code: TH-39
   iso_code: TH-39
   tax: 0.0
   zip_prefixes:
   - '39'
 - name: Nong Khai
+  name_alternates:
+  - หนองคาย
+  - จังหวัดหนองคาย
   code: TH-43
   iso_code: TH-43
   tax: 0.0
   zip_prefixes:
   - '43'
 - name: Nonthaburi
+  name_alternates:
+  - นนทบุรี
+  - จังหวัดนนทบุรี
   code: TH-12
   iso_code: TH-12
   tax: 0.0
   zip_prefixes:
   - '11'
 - name: Pathum Thani
+  name_alternates:
+  - ปทุมธานี
+  - จังหวัดปทุมธานี
   code: TH-13
   iso_code: TH-13
   tax: 0.0
+  neighboring_zones:
+  - TH-14 # Phra Nakhon Si Ayutthaya
   zip_prefixes:
   - '12'
 - name: Pattani
+  name_alternates:
+  - ปัตตานี
+  - จังหวัดปัตตานี
   code: TH-94
   iso_code: TH-94
   tax: 0.0
   zip_prefixes:
   - '94'
 - name: Pattaya
+  name_alternates:
+  - พัทยา
+  - เมืองพัทยา
   code: TH-S
   iso_code: TH-S
   tax: 0.0
@@ -325,114 +463,186 @@ zones:
   neighboring_zones:
   - TH-20 # Chon Buri
 - name: Phangnga
+  name_alternates:
+  - Phang Nga
+  - พังงา
+  - จังหวัดพังงา
   code: TH-82
   iso_code: TH-82
   tax: 0.0
+  neighboring_zones:
+  - TH-83 # Phuket
   zip_prefixes:
   - '82'
 - name: Phatthalung
+  name_alternates:
+  - Phattalung
+  - พัทลุง
+  - จังหวัดพัทลุง
   code: TH-93
   iso_code: TH-93
   tax: 0.0
   zip_prefixes:
   - '93'
 - name: Phayao
+  name_alternates:
+  - พะเยา
+  - จังหวัดพะเยา
   code: TH-56
   iso_code: TH-56
   tax: 0.0
   zip_prefixes:
   - '56'
 - name: Phetchabun
+  name_alternates:
+  - เพชรบูรณ์
+  - จังหวัดเพชรบูรณ์
   code: TH-67
   iso_code: TH-67
   tax: 0.0
   zip_prefixes:
   - '67'
 - name: Phetchaburi
+  name_alternates:
+  - เพชรบุรี
+  - จังหวัดเพชรบุรี
   code: TH-76
   iso_code: TH-76
   tax: 0.0
   zip_prefixes:
   - '76'
 - name: Phichit
+  name_alternates:
+  - พิจิตร
+  - จังหวัดพิจิตร
   code: TH-66
   iso_code: TH-66
   tax: 0.0
   zip_prefixes:
   - '66'
 - name: Phitsanulok
+  name_alternates:
+  - พิษณุโลก
+  - จังหวัดพิษณุโลก
   code: TH-65
   iso_code: TH-65
   tax: 0.0
   zip_prefixes:
   - '65'
 - name: Phra Nakhon Si Ayutthaya
+  name_alternates:
+  - พระนครศรีอยุธยา
+  - จังหวัดพระนครศรีอยุธยา
   code: TH-14
   iso_code: TH-14
   tax: 0.0
+  neighboring_zones:
+  - TH-13 # Pathum Thani
+  - TH-16 # Lopburi
+  - TH-19 # Saraburi
   zip_prefixes:
   - '13'
 - name: Phrae
+  name_alternates:
+  - แพร่
+  - จังหวัดแพร่
   code: TH-54
   iso_code: TH-54
   tax: 0.0
   zip_prefixes:
   - '54'
 - name: Phuket
+  name_alternates:
+  - ภูเก็ต
+  - จังหวัดภูเก็ต
   code: TH-83
   iso_code: TH-83
   tax: 0.0
+  neighboring_zones:
+  - TH-82 # Phangnga
   zip_prefixes:
   - '83'
 - name: Prachin Buri
+  name_alternates:
+  - ปราจีนบุรี
+  - จังหวัดปราจีนบุรี
   code: TH-25
   iso_code: TH-25
   tax: 0.0
   zip_prefixes:
   - '25'
 - name: Prachuap Khiri Khan
+  name_alternates:
+  - ประจวบคีรีขันธ์
+  - จังหวัดประจวบคีรีขันธ์
   code: TH-77
   iso_code: TH-77
   tax: 0.0
   zip_prefixes:
   - '77'
 - name: Ranong
+  name_alternates:
+  - ระนอง
+  - จังหวัดระนอง
   code: TH-85
   iso_code: TH-85
   tax: 0.0
   zip_prefixes:
   - '85'
 - name: Ratchaburi
+  name_alternates:
+  - ราชบุรี
+  - จังหวัดราชบุรี
   code: TH-70
   iso_code: TH-70
   tax: 0.0
+  neighboring_zones:
+  - TH-71 # Kanchanaburi
+  - TH-74 # Samut Sakhon
   zip_prefixes:
   - '70'
 - name: Rayong
+  name_alternates:
+  - ระยอง
+  - จังหวัดระยอง
   code: TH-21
   iso_code: TH-21
   tax: 0.0
+  neighboring_zones:
+  - TH-22 # Chanthaburi
   zip_prefixes:
   - '21'
 - name: Roi Et
+  name_alternates:
+  - ร้อยเอ็ด
+  - จังหวัดร้อยเอ็ด
   code: TH-45
   iso_code: TH-45
   tax: 0.0
   zip_prefixes:
   - '45'
 - name: Sa Kaeo
+  name_alternates:
+  - สระแก้ว
+  - จังหวัดสระแก้ว
   code: TH-27
   iso_code: TH-27
   tax: 0.0
   zip_prefixes:
   - '27'
 - name: Sakon Nakhon
+  name_alternates:
+  - สกลนคร
+  - จังหวัดสกลนคร
   code: TH-47
   iso_code: TH-47
   tax: 0.0
   zip_prefixes:
   - '47'
 - name: Samut Prakan
+  name_alternates:
+  - สมุทรปราการ
+  - จังหวัดสมุทรปราการ
   code: TH-11
   iso_code: TH-11
   tax: 0.0
@@ -446,30 +656,51 @@ zones:
   - '1056'
   - '1057'
 - name: Samut Sakhon
+  name_alternates:
+  - สมุทรสาคร
+  - จังหวัดสมุทรสาคร
   code: TH-74
   iso_code: TH-74
   tax: 0.0
+  neighboring_zones:
+  - TH-70 # Ratchaburi
   zip_prefixes:
   - '74'
 - name: Samut Songkhram
+  name_alternates:
+  - สมุทรสงคราม
+  - จังหวัดสมุทรสงคราม
   code: TH-75
   iso_code: TH-75
   tax: 0.0
   zip_prefixes:
   - '75'
 - name: Saraburi
+  name_alternates:
+  - สระบุรี
+  - จังหวัดสระบุรี
   code: TH-19
   iso_code: TH-19
   tax: 0.0
+  neighboring_zones:
+  - TH-14 # Phra Nakhon Si Ayutthaya
+  - TH-16 # Lopburi
+  - TH-30 # Nakhon Ratchasima
   zip_prefixes:
   - '18'
 - name: Satun
+  name_alternates:
+  - สตูล
+  - จังหวัดสตูล
   code: TH-91
   iso_code: TH-91
   tax: 0.0
   zip_prefixes:
   - '91'
 - name: Sing Buri
+  name_alternates:
+  - สิงห์บุรี
+  - จังหวัดสิงห์บุรี
   code: TH-17
   iso_code: TH-17
   tax: 0.0
@@ -478,97 +709,186 @@ zones:
 - name: Sisaket
   name_alternates:
   - Si Sa Ket
+  - ศรีสะเกษ
+  - จังหวัดศรีสะเกษ
   code: TH-33
   iso_code: TH-33
   tax: 0.0
   zip_prefixes:
   - '33'
 - name: Songkhla
+  name_alternates:
+  - สงขลา
+  - จังหวัดสงขลา
   code: TH-90
   iso_code: TH-90
   tax: 0.0
   zip_prefixes:
   - '90'
 - name: Sukhothai
+  name_alternates:
+  - สุโขทัย
+  - จังหวัดสุโขทัย
   code: TH-64
   iso_code: TH-64
   tax: 0.0
   zip_prefixes:
   - '64'
 - name: Suphan Buri
+  name_alternates:
+  - Suphanburi
+  - สุพรรณบุรี
+  - จังหวัดสุพรรณบุรี
   code: TH-72
   iso_code: TH-72
   tax: 0.0
+  neighboring_zones:
+  - TH-71 # Kanchanaburi
   zip_prefixes:
   - '72'
 - name: Surat Thani
+  name_alternates:
+  - สุราษฎร์ธานี
+  - จังหวัดสุราษฎร์ธานี
   code: TH-84
   iso_code: TH-84
   tax: 0.0
   zip_prefixes:
   - '84'
 - name: Surin
+  name_alternates:
+  - สุรินทร์
+  - จังหวัดสุรินทร์
   code: TH-32
   iso_code: TH-32
   tax: 0.0
   zip_prefixes:
   - '32'
 - name: Tak
+  name_alternates:
+  - ตาก
+  - จังหวัดตาก
   code: TH-63
   iso_code: TH-63
   tax: 0.0
   zip_prefixes:
   - '63'
 - name: Trang
+  name_alternates:
+  - ตรัง
+  - จังหวัดตรัง
   code: TH-92
   iso_code: TH-92
   tax: 0.0
   zip_prefixes:
   - '92'
 - name: Trat
+  name_alternates:
+  - ตราด
+  - จังหวัดตราด
   code: TH-23
   iso_code: TH-23
   tax: 0.0
   zip_prefixes:
   - '23'
 - name: Ubon Ratchathani
+  name_alternates:
+  - อุบลราชธานี
+  - จังหวัดอุบลราชธานี
   code: TH-34
   iso_code: TH-34
   tax: 0.0
   zip_prefixes:
   - '34'
 - name: Udon Thani
+  name_alternates:
+  - อุดรธานี
+  - จังหวัดอุดรธานี
   code: TH-41
   iso_code: TH-41
   tax: 0.0
   zip_prefixes:
   - '41'
 - name: Uthai Thani
+  name_alternates:
+  - อุทัยธานี
+  - จังหวัดอุทัยธานี
   code: TH-61
   iso_code: TH-61
   tax: 0.0
   zip_prefixes:
   - '61'
 - name: Uttaradit
+  name_alternates:
+  - อุตรดิตถ์
+  - จังหวัดอุตรดิตถ์
   code: TH-53
   iso_code: TH-53
   tax: 0.0
   zip_prefixes:
   - '53'
 - name: Yala
+  name_alternates:
+  - ยะลา
+  - จังหวัดยะลา
   code: TH-95
   iso_code: TH-95
   tax: 0.0
   zip_prefixes:
   - '95'
 - name: Yasothon
+  name_alternates:
+  - ยโสธร
+  - จังหวัดยโสธร
   code: TH-35
   iso_code: TH-35
   tax: 0.0
   zip_prefixes:
   - '35'
 zips_crossing_provinces:
+  '13180':
+    - TH-14 # Phra Nakhon Si Ayutthaya
+    - TH-13 # Pathum Thani: part of Khlong Nueng, Khlong Luang
+  '13240':
+    - TH-14 # Phra Nakhon Si Ayutthaya
+    - TH-16 # Lopburi: Kong Thanu, Mueang Lop Buri
+  '18220':
+    - TH-19 # Saraburi
+    - TH-16 # Lopburi: Huai Khun Ram, Phatthana Nikhom
+  '18250':
+    - TH-19 # Saraburi
+    - TH-14 # Phra Nakhon Si Ayutthaya: part of Rasom, Phachi
+  '18270':
+    - TH-19 # Saraburi
+    - TH-14 # Phra Nakhon Si Ayutthaya: most of Tha Luang, Tha Ruea
   '20150':
     - TH-S # Pattaya City
     - TH-20 # Chon Buri
+  '22160':
+    - TH-22 # Chanthaburi
+    - TH-21 # Rayong: Kong Din, Klaeng
+  '30130':
+    - TH-30 # Nakhon Ratchasima
+    - TH-19 # Saraburi: Lam Phaya Klang and Lam Somphung, Muak Lek
+  '36220':
+    - TH-36 # Chaiyaphum
+    - TH-30 # Nakhon Ratchasima: Ban Praeng and Nong Sai, Dan Khun Thot
+  '58130':
+    - TH-58 # Mae Hong Son
+    - TH-50 # Chiang Mai: Kanlayaniwatthana
+  '70190':
+    - TH-70 # Ratchaburi
+    - TH-71 # Kanchanaburi: Sanam Yae, Tha Maka
+  '70210':
+    - TH-70 # Ratchaburi
+    - TH-74 # Samut Sakhon: parts of Rong Khe and Nong Song Hong, Ban Phaeo
+  '71170':
+    - TH-71 # Kanchanaburi
+    - TH-72 # Suphan Buri: parts of Nong Bo, Song Phi Nong, and Chorakhe Sam Phan, U Thong
+  '80240':
+    - TH-80 # Nakhon Si Thammarat
+    - TH-81 # Krabi: Sin Pun and Khok Han, Khao Phanom
+  '83000':
+    - TH-83 # Phuket
+    - TH-82 # Phangnga: Phru Nai, Ko Yao
 timezone: Asia/Bangkok

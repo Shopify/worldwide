@@ -28,6 +28,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## [Unreleased]
 
 - The United Arab Emirates (AE) zone lookup by name finds Abu Dhabi (`AE-AZ`) by `أبوظبي`, the spelling without a space that the UAE government portal uses. Before, only `أبو ظبي` matched, and `أبوظبي` returned the unknown region. [#765](https://github.com/Shopify/worldwide/pull/765)
+- Thailand (TH): `Region#zone(name:)` now finds each province by its Thai name, with and without `จังหวัด`, such as `สระบุรี` and `จังหวัดสระบุรี`, in every locale. It also finds `Chumpon`, `Phang Nga`, `Phattalung` and `Suphanburi`, the Latin spellings that Chrome uses.
+- Add the Address Components artifact. `bundle exec rake address_components:export` generates `address-components.json` from this gem's region data, with a manifest and a copy of `schema/address-components.schema.json`. The artifact is a public, language-agnostic description of how an address is shaped in each country: its fields, with labels, requiredness (`required`, `optional`, or `configurable` where the merchant's configuration decides) and country-wide fixed values, and its `edit` and `show` layouts for the flat and, where present, structured shape. Nothing is committed; a test generates the artifact and validates it against the schema. See [Address Components](README.md#--address-components). [#709](https://github.com/Shopify/worldwide/pull/709)
+- Thailand (TH) accepts 14 postal codes for a second province that they also serve, by adding them to `zips_crossing_provinces`. For example, `30130` is now valid for Saraburi (`TH-19`) as well as Nakhon Ratchasima (`TH-30`). Before, an address in the second province failed postal code validation. Each code still infers the same province. The other codes are `13180`, `13240`, `18220`, `18250`, `18270`, `22160`, `36220`, `58130`, `70190`, `70210`, `71170`, `80240` and `83000`.
+
+---
+
+## [4.0.2] - 2026-12-21
+
 - Türkiye (TR): `Region#zone(name:)` now finds each of the 81 provinces by its Turkish spelling, its ASCII spelling and its Turkish capitals, such as `İzmir`, `Izmir` and `İZMİR`. [#766](https://github.com/Shopify/worldwide/pull/766)
 - Calling `Config.configure_i18n` again no longer appends worldwide's locale files to `I18n.load_path` a second time. Before, the repeat call put them after an app's own translation files, so worldwide's translations overrode the app's again, and the load path grew with every call. Entries already in the load path keep their position. [#755](https://github.com/Shopify/worldwide/pull/755)
 - `Names.full`, `Names.abbreviated`, `Address#concatenate_address1` and `concatenate_address2`, `split_address1` and `split_address2`, and `TimeZone.all` work outside Rails. Worldwide now requires the ActiveSupport core extensions it uses instead of relying on the app to load them. [#733](https://github.com/Shopify/worldwide/pull/733)

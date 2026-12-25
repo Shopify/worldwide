@@ -13,7 +13,7 @@ GIT
 PATH
   remote: .
   specs:
-    worldwide (4.0.1)
+    worldwide (4.0.2)
       activesupport (>= 7.0)
       i18n (>= 1.15)
 
@@ -44,11 +44,18 @@ GEM
     concurrent-ruby (1.3.8)
     connection_pool (2.5.5)
     csv (3.3.7)
+    date (3.7.1)
     drb (2.2.3)
+    hana (1.3.7)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
     io-console (0.9.5)
     json (3.2.0)
+    json_schemer (2.5.0)
+      bigdecimal
+      hana (~> 1.3)
+      regexp_parser (~> 2.0)
+      simpleidn (~> 0.2)
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
     logger (1.7.0)
@@ -83,7 +90,8 @@ GEM
     pry-byebug (3.12.0)
       byebug (~> 13.0)
       pry (>= 0.13, < 0.17)
-    psych (5.1.0)
+    psych (5.5.5)
+      date
       stringio
     racc (1.8.1)
     rainbow (3.1.1)
@@ -134,7 +142,8 @@ GEM
     ruby2_keywords (0.0.5)
     rubyzip (3.7.1)
     securerandom (0.4.1)
-    stringio (3.1.0)
+    simpleidn (0.3.0)
+    stringio (3.2.3)
     thor (1.2.1)
     tsort (0.2.0)
     tzinfo (2.0.6)
@@ -154,6 +163,7 @@ PLATFORMS
 
 DEPENDENCIES
   csv
+  json_schemer
   minitest (~> 6.1)
   minitest-focus
   minitest-mock
@@ -174,4 +184,4 @@ DEPENDENCIES
   worldwide!
 
 BUNDLED WITH
-   2.4.10
+  4.1.2
